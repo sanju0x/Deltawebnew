@@ -84,7 +84,7 @@ test("tester profiles prefer saved Discord identity and support bot data and old
   };
   const helper = await load("lib/beta-tester-profiles", {}, {
     "@/lib/discord-avatar": { discordAvatarUrl },
-    "@/lib/mongodb": { getDb: async () => ({ collection: name => ({ find: (filter, options) => {
+    "@/lib/mysql": { getDb: async () => ({ collection: name => ({ find: (filter, options) => {
       assert.ok(options.projection);
       assert.equal(options.projection.accessToken, undefined);
       assert.equal(options.projection.sealedAccessToken, undefined);
@@ -129,7 +129,7 @@ test("tester management rejects malformed IDs and actions and reports database f
 test("beta tester access reads current grants by Discord ID without contacting Discord", async () => {
   let granted = false, reads = 0;
   const helper = await load("lib/beta-tester", { fetch: () => assert.fail("must not contact Discord") }, {
-    "@/lib/mongodb": { getDb: async () => ({ collection: name => {
+    "@/lib/mysql": { getDb: async () => ({ collection: name => {
       assert.equal(name, "website_beta_testers");
       return { findOne: async filter => { reads++; assert.equal(filter._id, userId); return granted ? { _id: userId } : null; } };
     } }) },

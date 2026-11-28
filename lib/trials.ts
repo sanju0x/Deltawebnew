@@ -1,5 +1,5 @@
 import { recordActivity } from "@/lib/site-activity";
-import { MongoClient } from "mongodb";
+import { getDb } from "@/lib/mysql";
 import type { TrialStatus } from "./trial-types";
 
 type Claim = {
@@ -9,15 +9,8 @@ type Claim = {
   startNotificationPending?: boolean; startNotifiedAt?: number | null;
   startNotifyAfter?: number | null; startNotifyLease?: string; startNotifyError?: string;
 };
-let connection: Promise<MongoClient> | undefined;
 export async function trialDb() {
-  const uri = process.env.MONGODB_URI;
-  if (!uri) throw new Error("MONGODB_URI is missing");
-  if (!connection) {
-    connection = new MongoClient(uri, { serverSelectionTimeoutMS: 5000, maxPoolSize: 5 }).connect()
-      .catch((error) => { connection = undefined; throw error; });
-  }
-  return (await connection).db(process.env.TRIAL_MONGODB_DB || "delta_trials");
+  return getDb(process.env.TRIAL_SQL_NAMESPACE || "delta_trials");
 }
 export async function trialCollections() {
   const db = await trialDb();

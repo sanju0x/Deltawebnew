@@ -1,6 +1,6 @@
 import { verifyAdmin } from "@/lib/admin-access";
 import { NextRequest, NextResponse } from "next/server";
-import { getDb } from "@/lib/mongodb";
+import { getDb } from "@/lib/mysql";
 
 export async function GET(request: NextRequest) {
   if (!(await verifyAdmin())) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

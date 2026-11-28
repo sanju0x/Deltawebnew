@@ -1,8 +1,8 @@
 import { readAdminInput, premiumItemInput } from "@/lib/admin-input";
 import { NextRequest, NextResponse } from "next/server";
 import { adminWriteError } from "@/lib/admin-access";
-import { ObjectId } from "mongodb";
-import { getDb } from "@/lib/mongodb";
+import { isDocumentId } from "@/lib/mysql";
+import { getDb } from "@/lib/mysql";
 
 const collectionMap: Record<string, string> = {
   features: "premium_features",
@@ -19,7 +19,7 @@ export async function PATCH(
 
   try {
     const { collection, id } = await params;
-    if (!ObjectId.isValid(id)) return NextResponse.json({ error: "Invalid ID" }, { status: 400 });
+    if (!isDocumentId(id)) return NextResponse.json({ error: "Invalid ID" }, { status: 400 });
     const collectionName = collectionMap[collection];
 
     if (!Object.hasOwn(collectionMap, collection)) {
@@ -31,7 +31,7 @@ export async function PATCH(
     const db = await getDb();
 
     await db.collection(collectionName).updateOne(
-      { _id: new ObjectId(id) },
+      { _id: id },
       { $set: { ...body, updatedAt: new Date() } }
     );
 
@@ -51,7 +51,7 @@ export async function DELETE(
 
   try {
     const { collection, id } = await params;
-    if (!ObjectId.isValid(id)) return NextResponse.json({ error: "Invalid ID" }, { status: 400 });
+    if (!isDocumentId(id)) return NextResponse.json({ error: "Invalid ID" }, { status: 400 });
     const collectionName = collectionMap[collection];
 
     if (!Object.hasOwn(collectionMap, collection)) {
@@ -59,7 +59,7 @@ export async function DELETE(
     }
 
     const db = await getDb();
-    await db.collection(collectionName).deleteOne({ _id: new ObjectId(id) });
+    await db.collection(collectionName).deleteOne({ _id: id });
 
     return NextResponse.json({ success: true });
   } catch (error) {

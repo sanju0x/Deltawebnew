@@ -1,6 +1,6 @@
 import { submissionQuota } from "@/lib/submission-quota";
 import { NextRequest, NextResponse } from "next/server";
-import { getDb } from "@/lib/mongodb";
+import { getDb } from "@/lib/mysql";
 
 import { readSubmission, submissionLimit, visitorAddress } from "@/lib/public-submission";
 

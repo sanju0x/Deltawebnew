@@ -1,6 +1,6 @@
 import { readAdminInput, newsInput } from "@/lib/admin-input";
 import { NextResponse, type NextRequest } from "next/server";
-import { getDb } from "@/lib/mongodb";
+import { getDb } from "@/lib/mysql";
 import { verifyAdmin, adminWriteError } from "@/lib/admin-access";
 
 export async function GET() {

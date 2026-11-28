@@ -2,7 +2,7 @@
 import { recordActivity } from "@/lib/site-activity";
 import { randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
-import { getDb } from "@/lib/mongodb";
+import { getDb } from "@/lib/mysql";
 import { authorizeGuild, DashboardError, dashboardError, requireSameOrigin } from "@/lib/dashboard-auth";
 import { validateModeration, validateGreeting, defaultGreetings, validateServerConfig } from "@/lib/server-config-schema";
 

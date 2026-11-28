@@ -1,7 +1,7 @@
 import { readAdminInput, planInput } from "@/lib/admin-input";
 import { NextRequest, NextResponse } from "next/server";
 import { adminWriteError } from "@/lib/admin-access";
-import { getDb } from "@/lib/mongodb";
+import { getDb } from "@/lib/mysql";
 
 export async function POST(request: NextRequest) {
   const denied = await adminWriteError(request);

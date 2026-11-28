@@ -1,7 +1,6 @@
 import { readJsonObject } from "@/lib/request-json.js";
-import { ObjectId } from "mongodb";
 import { NextRequest, NextResponse } from "next/server";
-import { getDb } from "@/lib/mongodb";
+import { getDb } from "@/lib/mysql";
 import { ADMIN_SESSION_COOKIE, getAdminSessionUserId, getAllowedDiscordUserIds } from "@/lib/admin-auth";
 import { DashboardError, dashboardError, requireSameOrigin } from "@/lib/dashboard-auth";
 
@@ -20,7 +19,7 @@ export async function GET(request: NextRequest) {
       if (category && !["Trial", "Dashboard", "Suggestion"].includes(category)) throw new DashboardError("Unknown category.");
       if (before && !/^[a-f0-9]{24}$/.test(before)) throw new DashboardError("Invalid cursor.");
       const collection = db.collection("site_activity");
-      const rows = await collection.find({ ...(category && { category }), ...(before && { _id: { $lt: new ObjectId(before) } }) })
+      const rows = await collection.find({ ...(category && { category }), ...(before && { _id: { $lt: before } }) })
         .sort({ _id: -1 }).limit(26).toArray();
       return NextResponse.json({ rows: rows.slice(0, 25), more: rows.length > 25 }, { headers: { "Cache-Control": "no-store" } });
     }

@@ -1,7 +1,7 @@
 import { readAdminInput, newsInput } from "@/lib/admin-input";
 import { NextResponse, type NextRequest } from "next/server";
-import { getDb } from "@/lib/mongodb";
-import { ObjectId } from "mongodb";
+import { getDb } from "@/lib/mysql";
+import { isDocumentId } from "@/lib/mysql";
 import { adminWriteError } from "@/lib/admin-access";
 
 export async function PUT(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -10,7 +10,7 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
 
   try {
     const { id } = await params;
-    if (!ObjectId.isValid(id)) return NextResponse.json({ error: "Invalid ID" }, { status: 400 });
+    if (!isDocumentId(id)) return NextResponse.json({ error: "Invalid ID" }, { status: 400 });
     const body = await readAdminInput(request, newsInput.partial());
     if (body instanceof Response) return body;
     const { active } = body;
@@ -20,13 +20,13 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
     // If this news is being set to active, deactivate all others
     if (active) {
       await db.collection("news").updateMany(
-        { _id: { $ne: new ObjectId(id) } },
+        { _id: { $ne: id } },
         { $set: { active: false } }
       );
     }
 
     await db.collection("news").updateOne(
-      { _id: new ObjectId(id) },
+      { _id: id },
       { $set: { ...body, updatedAt: new Date() } }
     );
 
@@ -43,9 +43,9 @@ export async function DELETE(request: NextRequest, { params }: { params: Promise
 
   try {
     const { id } = await params;
-    if (!ObjectId.isValid(id)) return NextResponse.json({ error: "Invalid ID" }, { status: 400 });
+    if (!isDocumentId(id)) return NextResponse.json({ error: "Invalid ID" }, { status: 400 });
     const db = await getDb();
-    await db.collection("news").deleteOne({ _id: new ObjectId(id) });
+    await db.collection("news").deleteOne({ _id: id });
 
     return NextResponse.json({ success: true });
   } catch (error) {

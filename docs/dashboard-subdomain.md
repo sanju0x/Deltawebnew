@@ -25,7 +25,7 @@ Admin privileges are never granted to regular users: the Discord user ID must st
 - `WEBSITE_URL=https://delta-bot.online`
 - `DISCORD_DASHBOARD_REDIRECT_URI=https://delta-bot.online/api/dashboard/callback`
 - `DISCORD_CLIENT_ID` and `DISCORD_CLIENT_SECRET` must match your Discord application
-- `ADMIN_ALLOWED_DISCORD_USER_IDS`, `ADMIN_SESSION_SECRET`, `TRIAL_SESSION_SECRET`, and MongoDB settings remain necessary for their features
+- `ADMIN_ALLOWED_DISCORD_USER_IDS`, `ADMIN_SESSION_SECRET`, `TRIAL_SESSION_SECRET`, and MySQL settings remain necessary for their features
 
 Previous `DISCORD_REDIRECT_URI` and `DISCORD_TRIAL_REDIRECT_URI` values only relate to the legacy compatibility callback handlers. They are not used by the unified login entry points and can be retired after checking that nothing external calls them. Keep the legacy callback registrations temporarily if an outside integration still uses them.
 

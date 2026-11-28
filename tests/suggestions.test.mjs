@@ -19,7 +19,7 @@ test("suggestions validate origin and text, then write one private activity entr
       dashboardError: () => Response.json({}, { status: 400 }),
       requireSameOrigin(request) { assert.equal(request.headers.get("origin"), "https://delta.example"); }
     },
-    "@/lib/mongodb": { getDb: async () => ({ collection(name) {
+    "@/lib/mysql": { getDb: async () => ({ collection(name) {
       assert.equal(name, "site_activity");
       return { insertOne: async entry => entries.push(entry) };
     } }) }

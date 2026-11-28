@@ -67,7 +67,7 @@ test("bug reports write only validated fields and keep the initial status server
     "next/server": { NextRequest: Request, NextResponse: Response },
     "@/lib/public-submission": submissions,
     "@/lib/submission-quota": { submissionQuota: async () => undefined },
-    "@/lib/mongodb": { getDb: async () => ({ collection: () => ({ insertOne: doc => records.push(doc) }) }) },
+    "@/lib/mysql": { getDb: async () => ({ collection: () => ({ insertOne: doc => records.push(doc) }) }) },
   };
   await route.link(name => new SyntheticModule(Object.keys(deps[name]), function () {
     for (const [key, value] of Object.entries(deps[name])) this.setExport(key, value);

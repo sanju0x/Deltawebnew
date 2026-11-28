@@ -1,8 +1,8 @@
 import { readJsonObject } from "@/lib/request-json.js";
 import { NextRequest, NextResponse } from "next/server";
 import { adminWriteError } from "@/lib/admin-access";
-import { ObjectId } from "mongodb";
-import { getDb } from "@/lib/mongodb";
+import { isDocumentId } from "@/lib/mysql";
+import { getDb } from "@/lib/mysql";
 import { normalizeTeamRoleCategory } from "@/lib/team-roles";
 
 export async function POST(request: NextRequest) {
@@ -17,12 +17,12 @@ export async function POST(request: NextRequest) {
     }
 
     const members = body.members.map((member) => {
-      if (!member.id || !ObjectId.isValid(member.id) || typeof member.roleCategory !== "string" || typeof member.order !== "number" || !Number.isInteger(member.order) || member.order < 0) {
+      if (!member.id || !isDocumentId(member.id) || typeof member.roleCategory !== "string" || typeof member.order !== "number" || !Number.isInteger(member.order) || member.order < 0) {
         throw new Error("Invalid reorder item");
       }
 
       return {
-        id: new ObjectId(member.id),
+        id: member.id,
         roleCategory: normalizeTeamRoleCategory(member.roleCategory),
         order: member.order,
       };

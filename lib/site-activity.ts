@@ -1,4 +1,4 @@
-import { getDb } from "@/lib/mongodb";
+import { getDb } from "@/lib/mysql";
 
 export async function recordActivity(category: "Dashboard" | "Trial", title: string, userId?: string, guildId?: string) {
   try {

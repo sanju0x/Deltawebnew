@@ -1,8 +1,8 @@
 import { readAdminInput, teamInput } from "@/lib/admin-input";
 import { NextRequest, NextResponse } from "next/server";
 import { adminWriteError } from "@/lib/admin-access";
-import { ObjectId } from "mongodb";
-import { getDb } from "@/lib/mongodb";
+import { isDocumentId } from "@/lib/mysql";
+import { getDb } from "@/lib/mysql";
 import { normalizeTeamRoleCategory } from "@/lib/team-roles";
 
 export async function PATCH(
@@ -14,7 +14,7 @@ export async function PATCH(
 
   try {
     const { id } = await params;
-    if (!ObjectId.isValid(id)) return NextResponse.json({ error: "Invalid ID" }, { status: 400 });
+    if (!isDocumentId(id)) return NextResponse.json({ error: "Invalid ID" }, { status: 400 });
     const body = await readAdminInput(request, teamInput.partial());
     if (body instanceof Response) return body;
     const { name, avatar, avatarUrl, role, roleCategory, socialLink, order } = body;
@@ -31,7 +31,7 @@ export async function PATCH(
     if (order !== undefined) updateData.order = order;
 
     await db.collection("team").updateOne(
-      { _id: new ObjectId(id) },
+      { _id: id },
       { $set: updateData }
     );
 
@@ -54,9 +54,9 @@ export async function DELETE(
 
   try {
     const { id } = await params;
-    if (!ObjectId.isValid(id)) return NextResponse.json({ error: "Invalid ID" }, { status: 400 });
+    if (!isDocumentId(id)) return NextResponse.json({ error: "Invalid ID" }, { status: 400 });
     const db = await getDb();
-    await db.collection("team").deleteOne({ _id: new ObjectId(id) });
+    await db.collection("team").deleteOne({ _id: id });
 
     return NextResponse.json({ success: true });
   } catch (error) {

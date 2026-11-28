@@ -1,7 +1,7 @@
 import { readAdminInput, updateInput } from "@/lib/admin-input";
 import { NextResponse, type NextRequest } from "next/server";
-import { getDb } from "@/lib/mongodb";
-import { ObjectId } from "mongodb";
+import { getDb } from "@/lib/mysql";
+import { isDocumentId } from "@/lib/mysql";
 import { adminWriteError } from "@/lib/admin-access";
 
 export async function PUT(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -10,14 +10,14 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
 
   try {
     const { id } = await params;
-    if (!ObjectId.isValid(id)) return NextResponse.json({ error: "Invalid ID" }, { status: 400 });
+    if (!isDocumentId(id)) return NextResponse.json({ error: "Invalid ID" }, { status: 400 });
     const body = await readAdminInput(request, updateInput);
     if (body instanceof Response) return body;
     const { title, content, version } = body;
 
     const db = await getDb();
     await db.collection("updates").updateOne(
-      { _id: new ObjectId(id) },
+      { _id: id },
       { $set: { title, content, version, updatedAt: new Date() } }
     );
 
@@ -34,9 +34,9 @@ export async function DELETE(request: NextRequest, { params }: { params: Promise
 
   try {
     const { id } = await params;
-    if (!ObjectId.isValid(id)) return NextResponse.json({ error: "Invalid ID" }, { status: 400 });
+    if (!isDocumentId(id)) return NextResponse.json({ error: "Invalid ID" }, { status: 400 });
     const db = await getDb();
-    await db.collection("updates").deleteOne({ _id: new ObjectId(id) });
+    await db.collection("updates").deleteOne({ _id: id });
 
     return NextResponse.json({ success: true });
   } catch (error) {

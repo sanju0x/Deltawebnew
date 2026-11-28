@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { dashboardError, DashboardError, dashboardSession, requireSameOrigin } from "@/lib/dashboard-auth";
-import { getDb } from "@/lib/mongodb";
+import { getDb } from "@/lib/mysql";
 import { getTrialStatus } from "@/lib/trials";
-import { ObjectId } from "mongodb";
 
 export async function GET(request: NextRequest) {
   try {
@@ -24,7 +23,7 @@ export async function DELETE(request: NextRequest) {
     const { userId } = await dashboardSession(request);
     const id = request.nextUrl.searchParams.get("id");
     if (!id || !/^[a-f\d]{24}$/i.test(id)) throw new DashboardError("Invalid playlist.");
-    const result = await (await getDb()).collection("playlists").deleteOne({ _id: new ObjectId(id), userId });
+    const result = await (await getDb()).collection("playlists").deleteOne({ _id: id, userId });
     if (!result.deletedCount) throw new DashboardError("Playlist no longer exists.", 404);
     return NextResponse.json({ deleted: true });
   } catch (error) { return dashboardError(error); }

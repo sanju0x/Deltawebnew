@@ -1,6 +1,6 @@
 import { submissionQuota } from "@/lib/submission-quota";
 import { NextRequest, NextResponse } from "next/server";
-import { getDb } from "@/lib/mongodb";
+import { getDb } from "@/lib/mysql";
 import { readSubmission, submissionLimit } from "@/lib/public-submission";
 
 const limit = submissionLimit(6, 120);

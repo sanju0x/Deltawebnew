@@ -31,7 +31,7 @@ async function setup({ signedIn = true, permissions = "32", adminId = null, allo
     "next/server": { NextRequest: class {}, NextResponse: { json: (body, init) => Response.json(body, init) } },
     "@/lib/admin-auth": { getDiscordClientId: () => "client", ADMIN_SESSION_COOKIE: "admin_session", getAdminSessionUserId: async () => adminId, getAllowedDiscordUserIds: () => new Set(allowAdmin && adminId ? [adminId] : []) },
     "@/lib/server-config-schema": schema,
-    "@/lib/mongodb": { getDb: async () => ({ collection: (name) => {
+    "@/lib/mysql": { getDb: async () => ({ collection: (name) => {
       if (name === "tripwires") return { findOne: async () => tripwire, updateOne: async (filter, update) => { assert.equal(filter._id, guildId); tripwire = update.$set; } };
       if (name === "bot_blacklist") return { findOne: async () => null };
       if (name === "dashboard_sessions") return { findOne: async (filter) => signedIn && filter.tokenHash === createHash("sha256").update(token).digest("hex") ? session : null };
@@ -132,7 +132,7 @@ test("admin settings require a verified allowlisted admin, independently of dash
   assert.equal((await admin.request(valid, { admin: true })).status, 200);
   assert.equal(admin.permissionChecks, 0);
 });
-test("invalid commands or image links fail before MongoDB writes", async () => {
+test("invalid commands or image links fail before database writes", async () => {
   const app = await setup();
   for (const body of [{ ...valid, disabledCommands: ["restart"] }, { ...valid, avatar: "https://127.0.0.1/" }, { ...valid, source: "unrecognized" }]) assert.equal((await app.request(body)).status, 400);
   assert.equal(app.writes, 0);

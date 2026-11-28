@@ -1,8 +1,8 @@
 import { readAdminInput, partnerInput } from "@/lib/admin-input";
 import { NextRequest, NextResponse } from "next/server";
 import { adminWriteError } from "@/lib/admin-access";
-import { ObjectId } from "mongodb";
-import { getDb } from "@/lib/mongodb";
+import { isDocumentId } from "@/lib/mysql";
+import { getDb } from "@/lib/mysql";
 
 export async function PATCH(
   request: NextRequest,
@@ -13,7 +13,7 @@ export async function PATCH(
 
   try {
     const { id } = await params;
-    if (!ObjectId.isValid(id)) return NextResponse.json({ error: "Invalid ID" }, { status: 400 });
+    if (!isDocumentId(id)) return NextResponse.json({ error: "Invalid ID" }, { status: 400 });
     const body = await readAdminInput(request, partnerInput.partial());
     if (body instanceof Response) return body;
 
@@ -41,7 +41,7 @@ export async function PATCH(
     }
 
     await db.collection("partners").updateOne(
-      { _id: new ObjectId(id) },
+      { _id: id },
       { $set: updateData }
     );
 
@@ -64,9 +64,9 @@ export async function DELETE(
 
   try {
     const { id } = await params;
-    if (!ObjectId.isValid(id)) return NextResponse.json({ error: "Invalid ID" }, { status: 400 });
+    if (!isDocumentId(id)) return NextResponse.json({ error: "Invalid ID" }, { status: 400 });
     const db = await getDb();
-    await db.collection("partners").deleteOne({ _id: new ObjectId(id) });
+    await db.collection("partners").deleteOne({ _id: id });
 
     return NextResponse.json({ success: true });
   } catch (error) {

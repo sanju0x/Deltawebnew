@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { recordActivity } from "@/lib/site-activity";
-import { getDb } from "@/lib/mongodb";
+import { getDb } from "@/lib/mysql";
 import { ADMIN_SESSION_COOKIE, sessionCookieOptions } from "@/lib/admin-auth";
 import { TRIAL_SESSION_COOKIE, trialCookieOptions } from "@/lib/trial-auth";
 import { dashboardCookieOptions, DASHBOARD_COOKIE, dashboardError, requireSameOrigin, sessionHash } from "@/lib/dashboard-auth";

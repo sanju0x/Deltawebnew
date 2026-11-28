@@ -1,7 +1,7 @@
 import { readAdminInput, teamInput } from "@/lib/admin-input";
 import { NextRequest, NextResponse } from "next/server";
 import { verifyAdmin, adminWriteError } from "@/lib/admin-access";
-import { getDb } from "@/lib/mongodb";
+import { getDb } from "@/lib/mysql";
 import { normalizeTeamRoleCategory } from "@/lib/team-roles";
 
 export async function GET() {
