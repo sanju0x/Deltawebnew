@@ -14,7 +14,6 @@ export function MaintenanceGate({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const adminPage = pathname === "/admin" || pathname.startsWith("/admin/");
   const [status, setStatus] = useState(available);
-  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     if (adminPage) return;
@@ -29,7 +28,6 @@ export function MaintenanceGate({ children }: { children: ReactNode }) {
           const data = await response.json();
           if (!controller.signal.aborted) {
             setStatus({ enabled: data.enabled === true, dashboard: data.dashboard === true, user: data.user === true, canBypass: data.canBypass === true });
-            setLoaded(true);
           }
         } else if (!controller.signal.aborted) {
           setStatus(previous => ({ ...previous, canBypass: false }));
@@ -55,7 +53,7 @@ export function MaintenanceGate({ children }: { children: ReactNode }) {
 
   return (
     <MaintenanceContext.Provider value={status}>
-      {!adminPage && !loaded ? <div className="flex min-h-screen items-center justify-center" role="status">Checking availability…</div> : !blocked && children}
+      {!blocked && children}
       {blocked && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-background/70 p-6 backdrop-blur-sm" role="alert">
           <div className="w-full max-w-md rounded-2xl border border-border bg-card p-8 text-center shadow-2xl">

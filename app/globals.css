@@ -614,6 +614,34 @@ html {
   animation: loading-line 650ms ease-in-out infinite alternate;
 }
 
+.delta-inline-loader {
+  display: grid;
+  min-height: clamp(18rem, 42vh, 28rem);
+  place-content: center;
+  justify-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.75rem;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(216, 50, 41, 0.12), transparent 14rem),
+    #111113;
+}
+
+.delta-inline-loader .loading-mark {
+  width: 4.75rem;
+  height: 4.75rem;
+  border-radius: 1.35rem;
+  background: #f8f3f1;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+}
+
+.delta-inline-loader .loading-word {
+  color: #f8f3f1;
+}
+
+.delta-inline-loader .loading-line {
+  background: rgba(255, 255, 255, 0.1);
+}
+
 .reveal-one,
 .reveal-two,
 .reveal-three,
@@ -1216,6 +1244,33 @@ html {
   background: #fffdf8;
   box-shadow: 0 0 0 4px rgba(216, 50, 41, 0.1);
   outline: none;
+}
+
+/* Bug report fields stay legible even when the global theme preference is light. */
+.bug-report-field {
+  border-color: rgba(255, 255, 255, 0.11);
+  background: #0d0d0f;
+  color: #f7f3f1;
+  box-shadow: none;
+}
+
+.bug-report-field::placeholder {
+  color: rgba(255, 255, 255, 0.34);
+}
+
+.bug-report-field:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.bug-report-field:focus {
+  border-color: rgba(216, 50, 41, 0.75);
+  background: #0d0d0f;
+  box-shadow: 0 0 0 4px rgba(216, 50, 41, 0.14);
+}
+
+select.bug-report-field option {
+  background: #111113;
+  color: #f7f3f1;
 }
 
 /* Team page: warm studio roster */

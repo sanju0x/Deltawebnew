@@ -10,6 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { MUSIC_SOURCES, IMAGE_HOSTS } from "@/lib/server-config-schema";
 import { DisplayNamePreview, DisplayNameStyleEditor } from "./display-name-style-editor";
+import { DeltaInlineLoader } from "./delta-inline-loader";
 
 import { GreetingEditor, type Greetings, type GuildOption } from "./greeting-editor";
 
@@ -173,7 +174,7 @@ export function ServerConfigEditor({ guildId, admin = false, initialSection = "o
       <div id="server-sections" data-expanded={showSections}>{sectionNav}</div>
     </aside>}
     <div className="min-w-0 space-y-6">
-    {loading ? <p role="status">Loading server settings…</p> : config && <>
+    {loading ? <DeltaInlineLoader label="Loading server settings" /> : config && <>
       <div className={`server-masthead flex flex-wrap items-start justify-between gap-4 rounded-xl border p-5 sm:p-6 ${admin ? "border-border/70 bg-card/70" : "border-white/10 bg-linear-to-r from-[#351b22] to-[#191517]"}`}>
         <div className="flex min-w-0 items-center gap-4">
           <div className="grid size-12 shrink-0 place-items-center overflow-hidden rounded-xl border border-red-600/20 bg-red-600/10 text-xl font-black text-red-500">
