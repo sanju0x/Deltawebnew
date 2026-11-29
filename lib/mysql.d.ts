@@ -1,4 +1,21 @@
-export type SqlFilter<T = Record<string, unknown>> = Record<string, unknown> & Partial<T>;
+type SqlFilterValue<T> = T extends readonly (infer Item)[] ? Item : T;
+type SqlFieldFilter<T> = T | SqlFilterValue<T> | {
+  $in?: SqlFilterValue<T>[];
+  $nin?: SqlFilterValue<T>[];
+  $ne?: T | SqlFilterValue<T>;
+  $gt?: T;
+  $gte?: T;
+  $lt?: T;
+  $lte?: T;
+  $exists?: boolean;
+};
+export type SqlFilter<T = Record<string, unknown>> = {
+  [Key in keyof T]?: SqlFieldFilter<T[Key]>;
+} & {
+  $or?: SqlFilter<T>[];
+  $and?: SqlFilter<T>[];
+  [key: string]: unknown;
+};
 export interface SqlCursor<T> {
   sort(value: Record<string, number>): SqlCursor<T>;
   project(value: Record<string, unknown>): SqlCursor<T>;
