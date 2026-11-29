@@ -4,7 +4,7 @@ import { DashboardShell } from "@/components/dashboard-shell";
 import { discordAvatarUrl } from "@/lib/discord-avatar";
 import { Button } from "@/components/ui/button";
 import { ServerConfigEditor } from "@/components/server-config-editor";
-import { ArrowRight, Plus, RefreshCw, Search, Server } from "lucide-react";
+import { ArrowRight, CheckCircle2, CircleDashed, Grid2X2, Plus, RefreshCw, Search, Server } from "lucide-react";
 import { Input } from "@/components/ui/input";
 
 type Guild = { id: string; name: string; icon: string | null; role: string; available: boolean };
@@ -74,19 +74,32 @@ export default function DashboardPage() {
           },
         }} />
     </> : <>
-      <header className="server-masthead mb-6">
-        <h1 className="text-3xl font-black tracking-tight text-white sm:text-5xl">Server directory</h1>
-        <p className="mt-2 text-sm text-white/65">Choose a server to manage Delta or set up a new community.</p>
+      <header className="server-masthead server-directory-hero mb-6">
+        <div className="relative z-10 max-w-2xl">
+          <p className="server-eyebrow"><Grid2X2 aria-hidden="true" /> Workspace overview</p>
+          <h1 className="mt-3 text-3xl font-black tracking-tight text-white sm:text-5xl">Your server command center</h1>
+          <p className="mt-3 max-w-xl text-sm leading-6 text-white/65 sm:text-base">Configure music, moderation and member experiences across every community you manage.</p>
+        </div>
+        {account && <div className="server-live-summary" aria-label={`${readyCount} servers ready to manage`}>
+          <span className="server-live-dot" aria-hidden="true" />
+          <span><strong>{readyCount}</strong> of {guilds.length} servers ready</span>
+        </div>}
       </header>
       {error && <p role="alert" className="mb-5 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-200">{error}</p>}
-      {loading ? <p role="status" className="rounded-xl border border-white/10 bg-white/5 p-6 text-white/60">Loading your servers…</p>
-      : !account ? <div className="max-w-lg rounded-2xl border border-white/10 bg-white/[0.04] p-7"><div className="mb-4 grid size-12 place-items-center rounded-xl bg-red-500/15"><Server className="size-6 text-red-400" /></div><h2 className="text-xl font-bold">Connect your Discord</h2><p className="mt-2 mb-6 text-sm text-white/55">Sign in to see servers you own or have permission to manage.</p><a className="inline-flex rounded-xl bg-red-600 px-5 py-3 text-sm font-bold text-white hover:bg-red-500" href={`/api/dashboard/login?view=server${welcomeGuild ? `&welcome=${encodeURIComponent(welcomeGuild)}` : ""}`}>Log in with Discord</a></div>
-      : <section aria-label="Server directory" className="overflow-hidden rounded-2xl border border-white/10 bg-[#191517]">
-        <div className="space-y-5 border-b border-white/10 bg-linear-to-br from-[#351b22] to-[#191517] p-4 sm:p-6">
+      {loading ? <div role="status" className="server-loading-grid"><span className="sr-only">Loading your servers…</span>{[0, 1, 2].map(item => <div key={item} className="server-loading-card" aria-hidden="true"><span /><div><i /><i /></div></div>)}</div>
+      : !account ? <div className="server-connect-card max-w-lg"><div className="server-connect-icon"><Server aria-hidden="true" /></div><p className="server-eyebrow">Secure workspace</p><h2 className="mt-3 text-2xl font-bold">Connect your Discord</h2><p className="mt-2 mb-6 text-sm leading-6 text-white/55">Sign in to see servers you own or have permission to manage. Delta only requests the access needed to show your eligible servers.</p><a className="server-primary-action" href={`/api/dashboard/login?view=server${welcomeGuild ? `&welcome=${encodeURIComponent(welcomeGuild)}` : ""}`}>Log in with Discord <ArrowRight aria-hidden="true" /></a></div>
+      : <>
+        <section className="server-stat-grid" aria-label="Server summary">
+          <div className="server-stat"><span className="server-stat-icon"><Grid2X2 aria-hidden="true" /></span><span><small>Total servers</small><strong>{guilds.length}</strong></span></div>
+          <div className="server-stat"><span className="server-stat-icon server-stat-icon-ready"><CheckCircle2 aria-hidden="true" /></span><span><small>Ready to manage</small><strong>{readyCount}</strong></span></div>
+          <div className="server-stat"><span className="server-stat-icon server-stat-icon-setup"><CircleDashed aria-hidden="true" /></span><span><small>Needs setup</small><strong>{guilds.length - readyCount}</strong></span></div>
+        </section>
+        <section aria-label="Server directory" className="server-directory-panel">
+        <div className="server-directory-toolbar">
           <div className="flex items-center justify-between gap-3">
-            <h2 className="text-xl font-bold">Your servers</h2>
-            <Button variant="outline" className="border-white/15 bg-transparent text-white hover:bg-white/10 hover:text-white" onClick={() => void load()}>
-              <RefreshCw aria-hidden="true" />Refresh
+            <div><h2 className="text-xl font-bold">Server directory</h2><p className="mt-1 text-xs text-white/45">Select a community to open its controls.</p></div>
+            <Button variant="outline" className="server-refresh-button" onClick={() => void load()} disabled={loading}>
+              <RefreshCw aria-hidden="true" className={loading ? "animate-spin" : undefined} />Refresh
             </Button>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-4">
@@ -97,7 +110,7 @@ export default function DashboardPage() {
                 ["setup", "Needs setup", guilds.length - readyCount],
               ] as const).map(([id, label, count]) => (
                 <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)}
-                  className={`min-h-11 rounded-lg px-3 text-sm font-semibold transition-colors ${filter === id ? "bg-[#8f2031] text-white" : "text-white/70 hover:bg-white/10"}`}>
+                  className={`server-filter ${filter === id ? "server-filter-active" : ""}`}>
                   {label} <span className="ml-1 text-xs tabular-nums">{count}</span>
                 </button>
               ))}
@@ -105,7 +118,7 @@ export default function DashboardPage() {
             <div className="relative w-full sm:w-60">
               <Search aria-hidden="true" className="pointer-events-none absolute top-3.5 left-3.5 size-4 text-white/55" />
               <Input type="search" aria-label="Search servers" placeholder="Search servers" value={serverSearch}
-                onChange={event => setServerSearch(event.target.value)} className="h-11 border-white/15 bg-black/20 pl-10 text-white placeholder:text-white/55" />
+                onChange={event => setServerSearch(event.target.value)} className="server-search-input" />
             </div>
           </div>
         </div>
@@ -114,26 +127,28 @@ export default function DashboardPage() {
             <button type="button" onClick={() => { setServerSearch(""); setFilter("all"); }} className="mx-auto mt-3 block min-h-11 px-3 font-semibold text-red-300 underline">Clear filters</button>
           </div>
           : <ul className="server-directory-grid">{matches.map(guild => <GuildRow key={guild.id} guild={guild} clientId={account.clientId} onManage={setSelected} />)}</ul>}
-      </section>}
+        </section>
+      </>}
     </>}
   </DashboardShell>;
 }
 
 function GuildRow({ guild, clientId, onManage }: { guild: Guild; clientId: string; onManage: (guild: Guild) => void }) {
-  const actionClass = "inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg px-3 text-sm font-semibold";
+  const actionClass = "server-card-action";
   return (
     <li className="server-directory-card">
-      <span className="grid size-11 shrink-0 place-items-center overflow-hidden rounded-xl border border-white/10 bg-[#48232c] font-bold text-red-100">
-        {guild.icon ? <img alt="" width={44} height={44} className="size-full object-cover" src={`https://cdn.discordapp.com/icons/${guild.id}/${guild.icon}.png?size=128`} />
+      <span className="server-card-avatar">
+        {guild.icon ? <img alt="" width={52} height={52} className="size-full object-cover" src={`https://cdn.discordapp.com/icons/${guild.id}/${guild.icon}.png?size=128`} />
           : guild.name.slice(0, 2).toUpperCase()}
       </span>
       <div className="min-w-0 flex-1">
         <h3 className="break-words text-base font-bold leading-tight">{guild.name}</h3>
-        <p className="mt-1 text-xs text-white/60">{guild.role} · {guild.available ? "Ready" : "Needs setup"}</p>
+        <p className="mt-1 text-xs text-white/50">{guild.role}</p>
       </div>
+      <span className={`server-status ${guild.available ? "server-status-ready" : "server-status-setup"}`}><span aria-hidden="true" />{guild.available ? "Ready" : "Setup needed"}</span>
       {guild.available
-        ? <button type="button" aria-label={`Manage ${guild.name}`} onClick={() => onManage(guild)} className={`${actionClass} bg-[#8f2031] text-white hover:bg-[#ab293d]`}>Manage <ArrowRight className="size-4" /></button>
-        : <a aria-label={`Set up ${guild.name}`} className={`${actionClass} border border-white/15 text-white/85 hover:bg-white/10`} href={`https://discord.com/oauth2/authorize?client_id=${encodeURIComponent(clientId)}&scope=bot%20applications.commands&permissions=0&guild_id=${guild.id}&disable_guild_select=true`}>Set up <Plus className="size-4" /></a>}
+        ? <button type="button" aria-label={`Manage ${guild.name}`} onClick={() => onManage(guild)} className={`${actionClass} server-card-action-primary`}>Manage <ArrowRight aria-hidden="true" /></button>
+        : <a aria-label={`Set up ${guild.name}`} className={actionClass} href={`https://discord.com/oauth2/authorize?client_id=${encodeURIComponent(clientId)}&scope=bot%20applications.commands&permissions=0&guild_id=${guild.id}&disable_guild_select=true`}>Set up <Plus aria-hidden="true" /></a>}
     </li>
   );
 }
