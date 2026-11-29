@@ -76,14 +76,17 @@ export default function DashboardPage() {
     </> : <>
       <header className="server-masthead server-directory-hero mb-6">
         <div className="relative z-10 max-w-2xl">
-          <p className="server-eyebrow"><Grid2X2 aria-hidden="true" /> Workspace overview</p>
-          <h1 className="mt-3 text-3xl font-black tracking-tight text-white sm:text-5xl">Your server command center</h1>
+          <p className="server-eyebrow"><Grid2X2 aria-hidden="true" /> Workspace / Directory</p>
+          <h1 className="mt-3 text-3xl font-black tracking-tight text-white sm:text-5xl">Control every<br />server from one place.</h1>
           <p className="mt-3 max-w-xl text-sm leading-6 text-white/65 sm:text-base">Configure music, moderation and member experiences across every community you manage.</p>
         </div>
-        {account && <div className="server-live-summary" aria-label={`${readyCount} servers ready to manage`}>
-          <span className="server-live-dot" aria-hidden="true" />
-          <span><strong>{readyCount}</strong> of {guilds.length} servers ready</span>
-        </div>}
+        <div className="server-hero-aside" aria-hidden={!account}>
+          <img src="/icon.svg" width={112} height={112} alt="" />
+          {account && <div className="server-live-summary" aria-label={`${readyCount} servers ready to manage`}>
+            <span className="server-live-dot" aria-hidden="true" />
+            <span><strong>{readyCount}</strong> of {guilds.length} servers ready</span>
+          </div>}
+        </div>
       </header>
       {error && <p role="alert" className="mb-5 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-200">{error}</p>}
       {loading ? <div role="status" className="server-loading-grid"><span className="sr-only">Loading your servers…</span>{[0, 1, 2].map(item => <div key={item} className="server-loading-card" aria-hidden="true"><span /><div><i /><i /></div></div>)}</div>

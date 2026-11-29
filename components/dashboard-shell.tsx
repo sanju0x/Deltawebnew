@@ -4,7 +4,7 @@ import "./server-workspace.css";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { useState } from "react";
-import { Bot, Headphones, Home, LifeBuoy, LogOut, Menu, Music2, Server, UserRound, X } from "lucide-react";
+import { Bot, Headphones, Home, LifeBuoy, LogOut, Menu, Server, UserRound, X } from "lucide-react";
 
 type Section = "servers" | "account";
 type Props = { serverOpen?: boolean; children: ReactNode; active: Section; username?: string; avatarUrl?: string | null; onLogout?: () => void; loggingOut?: boolean };
@@ -19,18 +19,18 @@ const navigation = [
 export function DashboardShell({ serverOpen = false, children, active, username, avatarUrl, onLogout, loggingOut }: Props) {
   const [menuOpen, setMenuOpen] = useState(false);
   return (
-    <main data-server-workspace={active === "servers" ? "" : undefined} className="min-h-screen bg-[#090909] px-3 py-3 text-[#f8f6ff] sm:px-6 sm:py-6 lg:px-8 lg:py-8">
+    <main id="main-content" data-server-workspace={active === "servers" ? "" : undefined} className="min-h-screen bg-[#090909] px-3 py-3 text-[#f8f6ff] sm:px-6 sm:py-6 lg:px-8 lg:py-8">
       <div className="workspace-frame mx-auto flex min-h-[calc(100vh-3rem)] max-w-[1500px] overflow-hidden rounded-[24px] border border-white/[0.07] bg-[#131112] shadow-[0_30px_100px_rgba(0,0,0,.55)]">
         {!serverOpen && <aside className="workspace-rail hidden w-[230px] shrink-0 flex-col border-r border-white/[0.07] bg-[#171416] p-5 lg:flex">
-          <Link href="https://delta-bot.online/" className="mb-10 flex items-center gap-3 px-2" aria-label="Delta homepage">
-            <span className="grid size-11 place-items-center rounded-2xl bg-gradient-to-br from-red-600 via-red-900 to-[#1c1114] shadow-lg shadow-red-950/40"><Music2 className="size-6 text-white" /></span>
-            <span className="text-xl font-black tracking-tight">DELTA<span className="text-red-500">.</span></span>
+          <Link href="https://delta-bot.online/" className="workspace-brand mb-10 flex items-center gap-3 px-2" aria-label="Delta homepage">
+            <span className="workspace-brand-mark"><img src="/icon.svg" width={44} height={44} alt="" /></span>
+            <span className="workspace-brand-name">DELTA<span>.</span><small>Server control</small></span>
           </Link>
           <p className="mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.2em] text-white/35">Workspace</p>
-          <nav aria-label="Dashboard navigation" className="space-y-1.5">
+          <nav aria-label="Dashboard navigation" className="workspace-nav space-y-1.5">
             {navigation.map(({ id, label, href, icon: Icon }) =>
               <Link key={id} href={href} aria-current={id === active ? "page" : undefined}
-                className={`flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-all ${id === active ? "bg-gradient-to-r from-[#8f1625] to-[#b32634] text-white shadow-md shadow-red-950/30" : "text-white/55 hover:bg-white/[0.07] hover:text-white"}`}>
+                className={`workspace-nav-link flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-all ${id === active ? "workspace-nav-link-active" : ""}`}>
                 <Icon className="size-[18px] shrink-0" /><span>{label}</span>
               </Link>)}
           </nav>
@@ -49,7 +49,7 @@ export function DashboardShell({ serverOpen = false, children, active, username,
           <header className="workspace-topbar flex h-[76px] items-center justify-between gap-3 border-b border-white/[0.07] px-5 sm:px-8">
             <div className="flex items-center gap-3">
               <button type="button" className={`grid size-9 place-items-center rounded-lg border border-white/10 text-white/80 ${serverOpen ? "" : "lg:hidden"}`} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}</button>
-              <div className="flex items-center gap-2">{active === "servers" ? <img src="/icon.svg" width={32} height={32} alt="" /> : <Headphones className="size-5 text-red-500" />}<span className="text-sm font-bold tracking-widest">{active === "servers" ? "DELTA / CONTROL" : "DELTA CONTROL"}</span></div>
+              <div className="workspace-crumb flex items-center gap-2">{active === "servers" ? <img src="/icon.svg" width={28} height={28} alt="" /> : <Headphones className="size-5 text-red-500" />}<span>DELTA</span><i aria-hidden="true" /><strong>{active === "servers" ? "SERVER CONTROL" : "ACCOUNT"}</strong></div>
             </div>
             <div className="flex min-w-0 items-center gap-3">
               {active === "servers" ? <span className="hidden text-sm text-white/65 sm:inline">{username}</span> : <span className="hidden rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1.5 text-xs font-bold text-emerald-300 sm:inline-flex">Dashboard</span>}
@@ -64,7 +64,7 @@ export function DashboardShell({ serverOpen = false, children, active, username,
           <div className="workspace-content px-4 pb-24 pt-6 sm:px-8 sm:pt-8 lg:pb-10">{children}</div>
         </div>
       </div>
-      <nav aria-label="Mobile quick navigation" className="fixed inset-x-3 bottom-3 z-30 flex justify-around rounded-2xl border border-white/10 bg-[#201618]/95 p-2 shadow-2xl backdrop-blur-xl lg:hidden">
+      <nav aria-label="Mobile quick navigation" className="workspace-mobile-nav fixed inset-x-3 bottom-3 z-30 flex justify-around rounded-2xl border border-white/10 bg-[#201618]/95 p-2 shadow-2xl backdrop-blur-xl lg:hidden">
         {active === "servers" && <Link href="https://delta-bot.online/" className="flex min-w-[65px] flex-col items-center gap-1 rounded-xl px-2 py-2 text-[10px] font-semibold text-white/55 hover:bg-white/10 hover:text-white"><Home className="size-5" aria-hidden="true" />Home</Link>}
         {navigation.filter(({id}) => ["servers","account","support"].includes(id)).map(({id, href, label, icon: Icon})=><Link href={href} key={id} aria-current={id === active ? "page" : undefined} className={`flex min-w-[65px] flex-col items-center gap-1 rounded-xl px-2 py-2 text-[10px] font-semibold ${id === active ? "bg-[#8c1b2a] text-white" : "text-white/55"}`}><Icon className="size-5" />{label}</Link>)}
       </nav>
