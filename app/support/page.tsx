@@ -1,159 +1,64 @@
-"use client";
-
-import { PageBanner } from "@/components/page-banner";
+import Link from "next/link";
+import { ArrowUpRight, BookOpen, ChevronDown, Mail, Radio, Wrench } from "lucide-react";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { Button } from "@/components/ui/button";
-import { MessageCircle, Book, Mail, ExternalLink, HelpCircle, FileText, Zap } from "lucide-react";
-
-const supportOptions = [
-  {
-    title: "Discord Server",
-    description: "Join our community server for real-time help from our team and other users.",
-    icon: MessageCircle,
-    action: "Join Server",
-    href: "#",
-    color: "bg-[#5865F2]",
-  },
-  {
-    title: "Documentation",
-    description: "Browse our comprehensive docs to learn everything about Delta.",
-    icon: Book,
-    action: "View Docs",
-    href: "#",
-    color: "bg-primary",
-  },
-  {
-    title: "Email Support",
-    description: "Reach out to our support team directly for complex issues.",
-    icon: Mail,
-    action: "Send Email",
-    href: "mailto:support@deltabot.com",
-    color: "bg-green-600",
-  },
-];
 
 const faqs = [
-  {
-    question: "How do I add Delta to my server?",
-    answer: "Click the 'Add to Discord' button on our homepage and select the server you want to add Delta to. Make sure you have the 'Manage Server' permission.",
-  },
-  {
-    question: "Why is Delta not responding to commands?",
-    answer: "Ensure Delta has the necessary permissions in your server and channel. Check if the bot is online and try using /help to see available commands.",
-  },
-  {
-    question: "How do I play music from Spotify?",
-    answer: "Use the /play command followed by a Spotify track, album, or playlist URL. Delta will search and play the tracks from available sources.",
-  },
-  {
-    question: "What audio quality does Delta support?",
-    answer: "Delta supports up to 320kbps audio quality. Premium users get access to lossless audio when available.",
-  },
-  {
-    question: "How do I set up 24/7 mode?",
-    answer: "Premium users can enable 24/7 mode using the /247 command. This keeps Delta in your voice channel even when no music is playing.",
-  },
+  { question: "How do I add Delta to my server?", answer: "Use Add to Discord, select your server, and approve the requested permissions. You need permission to manage that server." },
+  { question: "Why is Delta not responding?", answer: "Check that Delta is online and can read and respond in the channel. Then try /help to see the available commands." },
+  { question: "Can I play a Spotify link?", answer: "Use /play followed by a Spotify track, album, or playlist URL. Delta searches for available audio sources." },
+  { question: "How do I keep music playing?", answer: "Use the /247 command to keep Delta in your voice channel between tracks. Check the command library for the current syntax." },
 ];
 
 export default function SupportPage() {
   return (
-    <main className="min-h-screen bg-background">
+    <>
       <Header />
-      
-      <section className="pt-32 pb-20 px-4">
-        <div className="max-w-7xl mx-auto">
-          <PageBanner icon={<MessageCircle />} eyebrow="Help center" title="Get support" description="Ask the community, browse the guides, or contact the Delta team." />
+      <main id="main-content" className="delta-support-page">
+        <section className="site-container delta-support-hero" aria-labelledby="support-title">
+          <div>
+            <h1 id="support-title">Here when the music <em>needs a hand.</em></h1>
+            <p>Find the right command, check what is happening, or get in touch with the Delta team.</p>
+          </div>
+          <div className="delta-support-signal" aria-hidden="true"><Radio size={52} strokeWidth={1.4} /><span>KEEP THE ROOM PLAYING</span></div>
+        </section>
 
-          {/* Support Options */}
-          <div className="grid md:grid-cols-3 gap-6 mb-20">
-            {supportOptions.map((option) => (
-              <div
-                key={option.title}
-                className="bg-card border border-border rounded-3xl p-8 hover:border-primary/50 transition-all duration-300 group"
-              >
-                <div className={`${option.color} h-14 w-14 rounded-2xl flex items-center justify-center mb-6`}>
-                  <option.icon className="h-7 w-7 text-white" />
-                </div>
-                <h3 className="text-xl font-bold text-foreground mb-2">{option.title}</h3>
-                <p className="text-muted-foreground mb-6">{option.description}</p>
-                <Button
-                  className="rounded-full bg-secondary hover:bg-primary text-foreground hover:text-primary-foreground transition-all"
-                  asChild
-                >
-                  <a href={option.href} target="_blank" rel="noopener noreferrer">
-                    {option.action}
-                    <ExternalLink className="ml-2 h-4 w-4" />
-                  </a>
-                </Button>
-              </div>
+        <section className="site-container delta-support-options" aria-label="Ways to get help">
+          <Link className="delta-support-option delta-support-option-featured" href="/commands">
+            <BookOpen size={28} aria-hidden="true" />
+            <div><h2>Find a command</h2><p>Search the full library and copy the syntax you need.</p></div>
+            <span className="delta-support-option-link">Explore commands <ArrowUpRight size={18} /></span>
+          </Link>
+          <Link className="delta-support-option" href="/status">
+            <Radio size={26} aria-hidden="true" />
+            <div><h2>Check Delta&apos;s status</h2><p>See the latest bot status before troubleshooting your server.</p></div>
+            <span className="delta-support-option-link">View status <ArrowUpRight size={18} /></span>
+          </Link>
+          <a className="delta-support-option" href="mailto:support@deltabot.com">
+            <Mail size={26} aria-hidden="true" />
+            <div><h2>Contact support</h2><p>Send the team the details of a problem you cannot resolve.</p></div>
+            <span className="delta-support-option-link">Send an email <ArrowUpRight size={18} /></span>
+          </a>
+        </section>
+
+        <section className="site-container delta-support-faq" aria-labelledby="faq-title">
+          <div className="delta-support-faq-intro">
+            <Wrench size={24} aria-hidden="true" />
+            <h2 id="faq-title">A few things to try first.</h2>
+            <p>Quick answers to the questions we hear most often.</p>
+            <Link href="/updates">See the latest updates <ArrowUpRight size={16} aria-hidden="true" /></Link>
+          </div>
+          <div className="delta-support-faq-list">
+            {faqs.map((faq) => (
+              <details key={faq.question}>
+                <summary>{faq.question}<ChevronDown size={20} aria-hidden="true" /></summary>
+                <p>{faq.answer}</p>
+              </details>
             ))}
           </div>
-
-          {/* Quick Links */}
-          <div className="grid md:grid-cols-3 gap-4 mb-20">
-            <a
-              href="#"
-              className="flex items-center gap-4 bg-card border border-border rounded-2xl p-5 hover:border-primary/50 transition-all group"
-            >
-              <div className="p-3 rounded-xl bg-secondary group-hover:bg-primary/20 transition-colors">
-                <HelpCircle className="h-5 w-5 text-primary" />
-              </div>
-              <div>
-                <h4 className="font-semibold text-foreground">Getting Started</h4>
-                <p className="text-sm text-muted-foreground">New to Delta? Start here</p>
-              </div>
-            </a>
-            <a
-              href="#"
-              className="flex items-center gap-4 bg-card border border-border rounded-2xl p-5 hover:border-primary/50 transition-all group"
-            >
-              <div className="p-3 rounded-xl bg-secondary group-hover:bg-primary/20 transition-colors">
-                <FileText className="h-5 w-5 text-primary" />
-              </div>
-              <div>
-                <h4 className="font-semibold text-foreground">Changelog</h4>
-                <p className="text-sm text-muted-foreground">See what&apos;s new</p>
-              </div>
-            </a>
-            <a
-              href="#"
-              className="flex items-center gap-4 bg-card border border-border rounded-2xl p-5 hover:border-primary/50 transition-all group"
-            >
-              <div className="p-3 rounded-xl bg-secondary group-hover:bg-primary/20 transition-colors">
-                <Zap className="h-5 w-5 text-primary" />
-              </div>
-              <div>
-                <h4 className="font-semibold text-foreground">Status Page</h4>
-                <p className="text-sm text-muted-foreground">Check bot status</p>
-              </div>
-            </a>
-          </div>
-
-          {/* FAQs */}
-          <div>
-            <h2 className="text-3xl font-bold text-foreground text-center mb-10">
-              Frequently Asked Questions
-            </h2>
-            <div className="max-w-3xl mx-auto space-y-4">
-              {faqs.map((faq, index) => (
-                <div
-                  key={index}
-                  className="bg-card border border-border rounded-2xl p-6 hover:border-primary/30 transition-colors"
-                >
-                  <h3 className="font-semibold text-foreground mb-2 flex items-start gap-3">
-                    <HelpCircle className="h-5 w-5 text-primary mt-0.5 shrink-0" />
-                    {faq.question}
-                  </h3>
-                  <p className="text-muted-foreground pl-8">{faq.answer}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
+        </section>
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }

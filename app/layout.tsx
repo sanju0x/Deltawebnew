@@ -4,6 +4,7 @@ import { NewsPopup } from '@/components/news-popup'
 import { VisitorTracker } from '@/components/visitor-tracker'
 import { MaintenanceGate } from '@/components/maintenance-gate'
 import './globals.css'
+import './redesign.css'
 
 export const metadata: Metadata = {
   title: 'Delta | Your server, your soundtrack',

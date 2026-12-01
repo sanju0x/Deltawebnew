@@ -1,0 +1,333 @@
+/* DELTA / listening-room design system */
+:root {
+  --delta-ink: #111013;
+  --delta-night: #191217;
+  --delta-paper: #f5f0e8;
+  --delta-paper-deep: #e9e0d5;
+  --delta-vermillion: #de4b46;
+  --delta-muted: #bdb0b2;
+  --delta-rule: rgba(255, 243, 240, .18);
+}
+
+html.dark {
+  --background: #100e11;
+  --foreground: #f9f3ed;
+  --card: #211a1d;
+  --popover: #251c20;
+  --primary: #e65351;
+  --primary-foreground: #fff;
+  --border: #49393f;
+  --muted: #32282d;
+  --muted-foreground: #c7babc;
+  --ring: #ff9a97;
+  accent-color: var(--primary);
+}
+
+body { background: var(--background); }
+h1, h2, h3, h4 { letter-spacing: -.025em; }
+
+/* One navigation system on every public route. */
+.site-header, .liquid-site-header {
+  padding-top: 0;
+  background: rgba(17, 15, 18, .96);
+  border-bottom: 1px solid rgba(255, 245, 240, .14);
+  box-shadow: none;
+  pointer-events: auto;
+}
+.site-header::after { display: none; }
+.site-header .nav-shell, .liquid-site-header .nav-shell {
+  min-height: 5rem;
+  border: 0;
+  border-radius: 0;
+  padding: .7rem 0;
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.liquid-site-header .nav-shell::before { display: none; }
+.site-header .brand-link { color: var(--delta-paper); }
+.site-header .brand-link .text-lg { font-family: var(--display); font-style: normal; letter-spacing: -.03em; }
+.site-header .desktop-nav a, .site-header .desktop-nav button { font-size: .88rem; font-weight: 650; }
+.site-header .desktop-nav a[aria-current="page"] { text-decoration-color: var(--delta-vermillion); }
+.site-header .mobile-nav { border: 1px solid #5b4147; background: #24191e; box-shadow: 0 24px 50px #09050980; }
+.site-header .mobile-nav :is(a, summary) { color: #f7eceb; }
+
+/* Primary actions adapt the supplied expanding-button idea to responsive labels. */
+html.dark :is(.nav-cta, .button-primary, .button-secondary, .partner-hero-link, .partners-invitation-link) {
+  min-height: 3.15rem;
+  border-width: 2px;
+  border-color: #f1aaa5;
+  border-radius: 30px;
+  color: #fff7f2;
+  padding-inline: 1.45rem;
+  text-transform: uppercase;
+  font-size: .78rem;
+  letter-spacing: .115em;
+  white-space: normal;
+}
+html.dark :is(.button-secondary, .partner-hero-link-secondary) { border-color: #bcaeb0; }
+html.dark :is(.nav-cta, .button-primary, .button-secondary, .partner-hero-link, .partners-invitation-link)::before {
+  background: var(--action-fill, var(--delta-vermillion));
+}
+html.dark :is(.nav-cta, .button-primary, .button-secondary, .partner-hero-link, .partners-invitation-link):active {
+  transform: translateY(0) scale(.98);
+}
+
+/* Homepage: an illustrative listening room instead of the former logo orbit. */
+.delta-hero.liquid-hero {
+  min-height: min(850px, 100svh);
+  padding: 8.75rem 0 5rem;
+  background: radial-gradient(circle at 81% 35%, #4a202a 0, transparent 37%), #171216;
+}
+.delta-hero.liquid-hero::before {
+  opacity: .13;
+  background-image: linear-gradient(90deg, #f8ede5 1px, transparent 1px);
+  background-size: 25% 100%;
+  mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
+}
+.delta-hero-layout { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); align-items: center; gap: clamp(3rem, 6vw, 7rem); }
+.delta-hero-copy { position: relative; z-index: 2; }
+.delta-hero-copy > * { animation: delta-arrive .72s cubic-bezier(.2, .8, .2, 1) both; }
+.delta-hero-copy > :nth-child(2) { animation-delay: .07s; }
+.delta-hero-copy > :nth-child(3) { animation-delay: .14s; }
+.delta-hero-copy > :nth-child(4) { animation-delay: .21s; }
+.delta-hero-copy > :nth-child(5) { animation-delay: .28s; }
+.delta-player-scene { animation: delta-arrive .9s cubic-bezier(.2, .8, .2, 1) .2s both; }
+@keyframes delta-arrive { from { opacity: .35; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+.delta-hero-overline { display: flex; align-items: center; gap: .7rem; color: #f1a9a4; font-size: .7rem; font-weight: 800; letter-spacing: .2em; }
+.delta-hero-overline span { width: .5rem; height: .5rem; border-radius: 50%; background: #ed6358; box-shadow: 0 0 0 5px #ed635827; }
+.delta-hero-copy h1 { max-width: 11ch; margin: 1.3rem 0 1.5rem; color: #f8f0e8; font: 850 clamp(4rem, 7.2vw, 7rem)/.89 var(--display); letter-spacing: -.04em; text-wrap: balance; }
+.delta-hero-copy h1 em { color: #f0786e; font-style: normal; }
+.delta-hero-description { max-width: 33rem; color: #d3c2c0; font-size: clamp(1.05rem, 1.5vw, 1.22rem); line-height: 1.65; }
+.delta-hero-actions { justify-content: flex-start; margin-top: 2rem; }
+.delta-hero-proof { display: flex; flex-wrap: wrap; gap: .8rem 1.3rem; margin-top: 2.4rem; color: #e1d3cf; font-size: .8rem; font-weight: 650; }
+.delta-hero-proof span { display: inline-flex; align-items: center; gap: .45rem; }
+.delta-hero-proof svg { color: #f0786e; }
+.delta-player-scene { position: relative; min-height: 35rem; display: flex; align-items: center; justify-content: center; isolation: isolate; }
+.delta-player-scene::before { content: ""; position: absolute; width: 88%; aspect-ratio: 1; border: 1px solid #ffffff24; border-radius: 50%; transform: rotate(-18deg) scaleX(1.08); }
+.delta-record-sleeve { position: relative; width: min(80%, 27rem); aspect-ratio: 1; overflow: hidden; transform: rotate(-6deg); box-shadow: 0 32px 80px #0703079c; }
+.delta-record-sleeve img { object-fit: cover; }
+.delta-record-sleeve::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, #10070db8, transparent 40%); }
+.delta-sleeve-label { position: absolute; z-index: 1; bottom: 1.35rem; left: 1.35rem; color: white; font-family: var(--display); font-size: clamp(1.5rem, 2.8vw, 2.35rem); font-weight: 800; text-transform: uppercase; }
+.delta-player-card { position: absolute; z-index: 2; right: 0; bottom: 1.2rem; width: min(87%, 26rem); padding: 1.1rem 1.25rem; border: 1px solid #f8e7e242; border-radius: 1rem; background: #211a1ff2; color: #fff7f2; box-shadow: 0 20px 54px #090508a6; }
+.delta-player-track { display: flex; align-items: center; gap: .75rem; }
+.delta-player-icon { width: 2.5rem; height: 2.5rem; display: grid; place-items: center; border-radius: .5rem; background: #d94642; }
+.delta-player-track strong, .delta-player-track small { display: block; }
+.delta-player-track strong { font-size: .94rem; }
+.delta-player-track small { margin-top: .1rem; color: #bfb1b2; font-size: .71rem; }
+.delta-player-progress { height: 3px; margin-top: 1.2rem; background: #5a464b; }
+.delta-player-progress span { display: block; width: 42%; height: 100%; background: #f0786e; }
+.delta-player-controls { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: .75rem; color: #c5b6b7; font-size: .69rem; }
+.delta-player-controls > div { display: flex; align-items: center; gap: 1rem; color: #f6edea; }
+.delta-skip-back { transform: rotate(180deg); }
+.delta-play { width: 1.8rem; height: 1.8rem; display: grid; place-items: center; border-radius: 50%; background: #f2e9e2; color: #1d1519; }
+.delta-scene-note { position: absolute; top: 1rem; right: 0; color: #af9699; font-size: .61rem; font-weight: 800; letter-spacing: .2em; writing-mode: vertical-rl; }
+
+/* Home content uses editorial rows and a single warm contrast section. */
+#main-content:has(.delta-hero) > .section-space:first-of-type { background: var(--delta-paper); }
+#main-content:has(.delta-hero) > .section-space:has(.feature-grid) { background: var(--delta-paper); color: var(--delta-ink); }
+#main-content:has(.delta-hero) .section-heading h2 { color: var(--delta-ink); max-width: 14ch; font-size: clamp(3rem, 5vw, 5.6rem); line-height: .96; }
+#main-content:has(.delta-hero) .section-heading p { color: #625956; max-width: 31rem; }
+#main-content:has(.delta-hero) .feature-grid { gap: 0; border-top: 1px solid #c9beb5; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#main-content:has(.delta-hero) .feature-card, #main-content:has(.delta-hero) .feature-card-red, #main-content:has(.delta-hero) .feature-card-ink {
+  min-height: 17rem; grid-column: auto; border: 0; border-bottom: 1px solid #c9beb5; border-radius: 0; background: transparent; color: #211a1b; padding: 1.6rem 2rem 2rem 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+#main-content:has(.delta-hero) .feature-card:nth-child(even) { padding-left: 2rem; border-left: 1px solid #c9beb5; }
+#main-content:has(.delta-hero) .feature-card:hover { transform: translateY(-2px); box-shadow: none; }
+#main-content:has(.delta-hero) .feature-card h3 { color: #211a1b; font-size: clamp(1.6rem, 2.4vw, 2.2rem); }
+#main-content:has(.delta-hero) .feature-card p { color: #615954; }
+#main-content:has(.delta-hero) .feature-card .feature-icon { color: #cf413b; }
+#main-content:has(.delta-hero) .feature-number { color: #8d7d78; opacity: 1; }
+.delta-listening-section.stats-section { padding: clamp(5rem, 8vw, 8rem) 0; background: #20171b; }
+.delta-listening-heading { display: flex; align-items: end; justify-content: space-between; gap: 3rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--delta-rule); }
+.delta-listening-heading h2 { max-width: 13ch; color: #fff3ea; font-size: clamp(2.9rem, 5vw, 5.5rem); line-height: .95; }
+.delta-listening-heading p { max-width: 27rem; color: #cbbab9; line-height: 1.65; }
+.delta-listening-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.delta-listening-item { padding: 2.5rem 2rem 0 0; }
+.delta-listening-item + .delta-listening-item { padding-left: 2rem; border-left: 1px solid var(--delta-rule); }
+.delta-listening-item svg { color: #f0786e; }
+.delta-listening-item h3 { max-width: 14ch; margin-top: 1.8rem; color: #fff3ea; font-size: clamp(1.5rem, 2vw, 2rem); line-height: 1.05; }
+.delta-listening-item p { max-width: 32ch; margin-top: .9rem; color: #cbbab9; line-height: 1.6; }
+#main-content:has(.delta-hero) > .section-space:has(.cta-panel) { padding: clamp(5rem, 8vw, 8rem) 0; background: var(--delta-paper); }
+#main-content:has(.delta-hero) .cta-panel { grid-template-columns: minmax(0, 1fr) auto; border: 0; border-radius: 0; background: #bd3e3b; color: #fff7f2; padding: clamp(2rem, 5vw, 4.5rem); box-shadow: none; }
+#main-content:has(.delta-hero) .cta-copy h2, #main-content:has(.delta-hero) .cta-copy p { color: #fff7f2; }
+#main-content:has(.delta-hero) .cta-copy h2 { max-width: 13ch; }
+#main-content:has(.delta-hero) .cta-actions .button-primary, #main-content:has(.delta-hero) .cta-actions .button-secondary { border-color: #fff7f2; }
+
+/* Support: three distinct routes and answers that open on demand. */
+.delta-support-page { min-height: 100dvh; padding: 10rem 0 7rem; background: var(--delta-paper); color: #1c1719; }
+.delta-support-hero { display: grid; grid-template-columns: minmax(0, 1fr) 12rem; align-items: end; gap: 2rem; padding-bottom: clamp(3rem, 6vw, 6rem); border-bottom: 1px solid #c8bdb5; }
+.delta-support-hero h1 { max-width: 12ch; font-size: clamp(3.8rem, 7vw, 7rem); line-height: .9; }
+.delta-support-hero h1 em, .delta-suggestions-intro h1 em { color: #bd3e3b; font-style: normal; }
+.delta-support-hero p { max-width: 37rem; margin-top: 1.5rem; color: #625956; font-size: 1.12rem; line-height: 1.6; }
+.delta-support-signal { display: grid; justify-items: end; gap: 1.5rem; color: #bd3e3b; text-align: right; }
+.delta-support-signal span { font-size: .65rem; font-weight: 850; letter-spacing: .18em; }
+.delta-support-options { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 1rem; margin-top: 1.25rem; }
+.delta-support-option { min-height: 20rem; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 1.5rem; padding: clamp(1.5rem, 2.5vw, 2.25rem); border: 1px solid #d3c9c0; background: #fbf7f1; color: #211a1b; transition: transform .22s ease, border-color .22s ease; }
+.delta-support-option:hover { transform: translateY(-3px); border-color: #a8514e; }
+.delta-support-option > svg { color: #bd3e3b; }
+.delta-support-option-featured { background: #261a1e; border-color: #261a1e; color: #fff4ed; }
+.delta-support-option-featured > svg { color: #f0786e; }
+.delta-support-option h2 { max-width: 13ch; font-size: clamp(1.75rem, 2.5vw, 2.35rem); line-height: 1; }
+.delta-support-option p { max-width: 30ch; margin-top: .85rem; color: #655b58; line-height: 1.55; }
+.delta-support-option-featured p { color: #d3c1bf; }
+.delta-support-option-link { display: inline-flex; align-items: center; gap: .45rem; font-size: .83rem; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; }
+.delta-support-faq { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(2rem, 7vw, 8rem); padding-top: clamp(6rem, 10vw, 10rem); }
+.delta-support-faq-intro > svg { color: #bd3e3b; }
+.delta-support-faq h2 { max-width: 12ch; margin-top: 1.5rem; font-size: clamp(2.7rem, 4vw, 4.5rem); line-height: .95; }
+.delta-support-faq-intro p { margin-top: 1.2rem; color: #665d58; }
+.delta-support-faq-intro a { display: inline-flex; align-items: center; gap: .5rem; margin-top: 2rem; color: #a7322e; font-weight: 800; text-decoration: underline; text-underline-offset: .3rem; }
+.delta-support-faq-list details { border-top: 1px solid #cbbfb7; }
+.delta-support-faq-list details:last-child { border-bottom: 1px solid #cbbfb7; }
+.delta-support-faq-list summary { min-height: 5.5rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; cursor: pointer; list-style: none; font-weight: 800; font-size: 1.08rem; }
+.delta-support-faq-list summary::-webkit-details-marker { display: none; }
+.delta-support-faq-list summary svg { flex: none; transition: transform .2s ease; }
+.delta-support-faq-list details[open] summary svg { transform: rotate(180deg); }
+.delta-support-faq-list details p { max-width: 55ch; padding: 0 2rem 1.75rem 0; color: #5d5451; line-height: 1.65; }
+
+/* Suggestions: the form is the whole point of the page. */
+.delta-suggestions-page { min-height: 85dvh; display: grid; align-items: center; padding: 10rem 0 7rem; background: #20171b; }
+.delta-suggestions-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); align-items: center; gap: clamp(3rem, 8vw, 8rem); }
+.delta-suggestions-icon { width: 3.5rem; height: 3.5rem; display: grid; place-items: center; border: 1px solid #ad5555; color: #f0786e; }
+.delta-suggestions-intro h1 { max-width: 12ch; margin-top: 2rem; color: #fff2ea; font-size: clamp(3.5rem, 6vw, 6rem); line-height: .92; }
+.delta-suggestions-intro > p { max-width: 34rem; margin-top: 1.5rem; color: #d2c1bf; font-size: 1.1rem; line-height: 1.65; }
+.delta-suggestions-note { display: flex; align-items: flex-start; gap: .8rem; max-width: 29rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #594348; color: #c9b7b5; font-size: .9rem; line-height: 1.55; }
+.delta-suggestions-note svg { flex: none; color: #f0786e; }
+.delta-suggestions-form { display: grid; gap: 1rem; padding: clamp(1.5rem, 3vw, 3rem); background: var(--delta-paper); color: #211a1b; box-shadow: 0 28px 68px #09050970; }
+.delta-suggestions-form h2 { font-size: clamp(1.9rem, 2.7vw, 2.6rem); }
+.delta-suggestions-form > div:first-child p { margin-top: .35rem; color: #695f59; }
+.delta-suggestions-form label { margin-top: 1rem; font-size: .85rem; font-weight: 800; }
+.delta-suggestions-form textarea { min-height: 15rem; border: 1px solid #c9bdb5; border-radius: .4rem; background: #fffdfa; color: #211a1b; font-size: 1rem; line-height: 1.6; }
+.delta-suggestions-form textarea::placeholder { color: #7b716b; }
+.delta-suggestions-form-end { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.delta-suggestions-form-end > span { color: #746961; font-size: .75rem; font-variant-numeric: tabular-nums; }
+html.dark .delta-suggestions-form .delta-suggestion-submit { min-height: 3rem; border-radius: 30px; background: #26191d; color: white; }
+.delta-form-error { color: #a9262a; font-weight: 700; }
+.delta-form-success { color: #266748; font-weight: 700; }
+
+/* Shared finishing touches across the other public routes and workspaces. */
+.page-banner { border-radius: 0; background: linear-gradient(105deg, #371c22, #24191e); box-shadow: none; }
+.page-banner h1 { font-size: clamp(2.8rem, 5vw, 5rem); line-height: .95; }
+.page-banner::after { opacity: .22; }
+.trial-account { border-radius: .6rem; box-shadow: 0 22px 56px #00000021; }
+.premium-page, .team-page, .partners-page { background-color: #171216; }
+html.dark [class~="bg-[#fffaf2]/70"],
+html.dark [class~="bg-[#fffaf2]/75"],
+html.dark [class~="bg-[#fffaf2]/78"],
+html.dark [class~="bg-[#fffaf2]/80"] {
+  background-color: #261e22 !important;
+}
+.premium-feature-card, .team-profile-card, .community-partner, .featured-partner { transition: transform .22s ease, border-color .22s ease; }
+:is(.premium-feature-card, .team-profile-card, .community-partner, .featured-partner):hover { transform: translateY(-2px); }
+.admin-workspace [data-slot="card"] { border-radius: .65rem; }
+.admin-workspace .admin-tab { transition: background-color .18s ease, color .18s ease; }
+.workspace-frame { border-radius: 1.2rem; }
+.workspace-nav-link { border-radius: .6rem; }
+.workspace-content h1, .admin-workspace h1 { letter-spacing: -.035em; }
+html.dark [data-server-workspace] .server-command-header { border: 1px solid #69444d; border-radius: .75rem; background: #21181d; }
+html.dark [data-server-workspace] .workspace-nav-link-active { background: #7d283b; }
+html.dark .server-primary-action,
+html.dark main:has(#login-heading) a[href="/api/auth/discord/login"] {
+  --action-fill: #e65351;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 3.15rem;
+  border: 2px solid #f1aaa5;
+  border-radius: 30px;
+  background: transparent;
+  color: #fff7f2;
+  box-shadow: none;
+  font-weight: 800;
+  letter-spacing: .07em;
+  transition: color .3s ease, border-color .3s ease, transform .3s ease;
+}
+html.dark .server-primary-action::before,
+html.dark main:has(#login-heading) a[href="/api/auth/discord/login"]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 1.15rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--action-fill);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform .55s cubic-bezier(.2, .8, .2, 1);
+  pointer-events: none;
+}
+html.dark .server-primary-action:is(:hover, :focus-visible),
+html.dark main:has(#login-heading) a[href="/api/auth/discord/login"]:is(:hover, :focus-visible) {
+  border-color: #e65351;
+  background: transparent;
+  color: white;
+  transform: translateY(-2px);
+}
+html.dark .server-primary-action:is(:hover, :focus-visible)::before,
+html.dark main:has(#login-heading) a[href="/api/auth/discord/login"]:is(:hover, :focus-visible)::before {
+  transform: translate(-50%, -50%) scale(44);
+}
+html.dark main:has(#login-heading) > section > div { border-radius: .75rem; }
+html.dark main:has(#login-heading) #login-heading { font-family: var(--display); font-size: 2.5rem; letter-spacing: -.03em; }
+
+/* The footer is a final action, not a row of tiny links. */
+.site-footer { padding: clamp(4rem, 7vw, 7rem) 0 2rem; background: #120f12; color: #fff4ed; border-top: 1px solid #49343b; }
+.footer-layout { grid-template-columns: 1fr auto; align-items: start; gap: 2rem 4rem; }
+.delta-footer-intro p { max-width: 20rem; margin-top: 1rem; color: #c5b4b5; font-size: 1rem; }
+.footer-banner { width: auto; border: 0; border-radius: 0; padding: 0; background: transparent; box-shadow: none; }
+.footer-banner:hover { border: 0; }
+.footer-emblem { width: 3rem; height: 3rem; }
+.footer-links { max-width: 27rem; display: grid; grid-template-columns: repeat(3, auto); justify-content: end; gap: 1rem 2rem; padding-top: .6rem; }
+.footer-links a { color: #e1d4d1; }
+.delta-footer-action { grid-column: 1 / -1; justify-self: start; margin-top: 1.5rem; }
+.footer-legal { grid-column: 1 / -1; width: 100%; margin-top: 2rem; padding-top: 1.4rem; border-top: 1px solid #46353a; color: #a9989b; }
+
+@media (max-width: 950px) {
+  .delta-hero-layout { grid-template-columns: 1fr; gap: 1rem; }
+  .delta-hero.liquid-hero { padding-top: 8rem; }
+  .delta-hero-copy { text-align: center; }
+  .delta-hero-copy h1, .delta-hero-description { margin-inline: auto; }
+  .delta-hero-overline, .delta-hero-actions, .delta-hero-proof { justify-content: center; }
+  .delta-player-scene { min-height: 31rem; max-width: 38rem; width: 100%; margin-inline: auto; }
+  .delta-support-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .delta-support-option-featured { grid-column: 1 / -1; min-height: 17rem; }
+}
+@media (max-width: 700px) {
+  .site-header .nav-shell, .liquid-site-header .nav-shell { min-height: 4.5rem; }
+  .delta-hero.liquid-hero { min-height: auto; padding: 8.5rem 0 5rem; }
+  .delta-hero-copy h1 { font-size: clamp(3.5rem, 13vw, 5.5rem); }
+  .delta-hero-description { font-size: 1rem; }
+  .delta-hero-actions { flex-direction: column; }
+  .delta-hero-actions > a { width: 100%; }
+  .delta-player-scene { min-height: 27rem; }
+  .delta-record-sleeve { width: 82%; }
+  .delta-player-card { right: 0; bottom: .5rem; width: 90%; }
+  .delta-scene-note { display: none; }
+  #main-content:has(.delta-hero) .feature-grid { grid-template-columns: 1fr; }
+  #main-content:has(.delta-hero) .feature-card, #main-content:has(.delta-hero) .feature-card:nth-child(even) { min-height: 14rem; padding: 1.5rem 0; border-left: 0; }
+  .delta-listening-heading { display: block; }
+  .delta-listening-heading p { margin-top: 1.5rem; }
+  .delta-listening-grid { grid-template-columns: 1fr; }
+  .delta-listening-item, .delta-listening-item + .delta-listening-item { padding: 2rem 0; border-left: 0; border-bottom: 1px solid var(--delta-rule); }
+  #main-content:has(.delta-hero) .cta-panel { grid-template-columns: 1fr; }
+  .delta-support-page { padding-top: 8.5rem; }
+  .delta-support-hero { grid-template-columns: 1fr; }
+  .delta-support-signal { display: none; }
+  .delta-support-hero h1 { font-size: clamp(3.4rem, 12vw, 5rem); }
+  .delta-support-options { grid-template-columns: 1fr; }
+  .delta-support-option-featured { grid-column: auto; }
+  .delta-support-option { min-height: 15rem; }
+  .delta-support-faq { grid-template-columns: 1fr; }
+  .delta-suggestions-layout { grid-template-columns: 1fr; }
+  .delta-suggestions-page { padding: 8rem 0 5rem; }
+  .delta-suggestions-intro h1 { font-size: clamp(3.4rem, 12vw, 5rem); }
+  .footer-layout { grid-template-columns: 1fr; }
+  .footer-links { justify-content: start; }
+  .delta-footer-action, .footer-legal { grid-column: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .delta-hero-copy > *, .delta-player-scene { animation: none; }
+  .delta-support-option, .delta-support-faq-list summary svg, .premium-feature-card, .team-profile-card, .community-partner, .featured-partner { transition: none; }
+}

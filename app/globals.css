@@ -2702,3 +2702,157 @@ h1,h2,h3,h4,.stat strong,.rubber-name {font-family:var(--display)}
 .liquid-site-header .mobile-nav {
   max-height: calc(100dvh - 5.25rem - max(.75rem, env(safe-area-inset-top)) - env(safe-area-inset-bottom));
 }
+
+/* Delta's shared finish: one visual language for marketing and workspace pages. */
+html.dark {
+  --background: #0b090e;
+  --card: #19141c;
+  --popover: #211923;
+  --muted: #2a222d;
+  --secondary: #2c222d;
+  --border: #453640;
+  --input: #302631;
+  --primary: #e44b61;
+  --ring: #ff8a9a;
+  scrollbar-color: #6a4353 #100c12;
+}
+
+body { text-rendering: optimizeLegibility; }
+::selection { background: #e44b61; color: #fff; }
+
+h1, h2, h3, h4 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+.site-header {
+  background: rgba(13, 10, 16, .94);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, .16);
+}
+.site-header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 5%, #7c3345 50%, transparent 95%);
+  pointer-events: none;
+}
+.site-header .desktop-nav a[aria-current="page"] {
+  text-decoration-thickness: 2px;
+  text-underline-offset: .7rem;
+}
+
+/* The expanding fill follows the supplied button reference without fixed widths. */
+html.dark :is(.nav-cta, .button-primary, .button-secondary,
+  .partner-hero-link, .partners-invitation-link) {
+  --action-fill: #e44b61;
+  --action-hover-text: #fff;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 3.25rem;
+  border: 1.5px solid #db6979;
+  border-radius: 999px;
+  background: transparent;
+  color: #fff1f3;
+  box-shadow: none;
+  font-weight: 800;
+  letter-spacing: .045em;
+  transition: color .3s ease, border-color .3s ease, box-shadow .3s ease, transform .3s ease;
+}
+html.dark :is(.button-secondary, .partner-hero-link-secondary) {
+  --action-fill: #f5e7eb;
+  --action-hover-text: #25141c;
+  border-color: rgba(255, 237, 242, .48);
+}
+html.dark :is(.nav-cta, .button-primary, .button-secondary,
+  .partner-hero-link, .partners-invitation-link)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 1.15rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--action-fill);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform .55s cubic-bezier(.2, .8, .2, 1);
+  pointer-events: none;
+}
+html.dark :is(.nav-cta, .button-primary, .button-secondary,
+  .partner-hero-link, .partners-invitation-link):is(:hover, :focus-visible) {
+  color: var(--action-hover-text);
+  border-color: var(--action-fill);
+  background: transparent;
+  box-shadow: 0 12px 28px rgba(100, 18, 38, .24);
+  transform: translateY(-2px);
+}
+html.dark :is(.nav-cta, .button-primary, .button-secondary,
+  .partner-hero-link, .partners-invitation-link):is(:hover, :focus-visible)::before {
+  transform: translate(-50%, -50%) scale(44);
+}
+html.dark :is(.nav-cta, .button-primary, .button-secondary,
+  .partner-hero-link, .partners-invitation-link):disabled {
+  opacity: .48;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+html.dark :is(.nav-cta, .button-primary, .button-secondary,
+  .partner-hero-link, .partners-invitation-link):disabled::before { transform: translate(-50%, -50%) scale(0); }
+
+/* Shared component buttons serve forms, dashboards, and admin controls. */
+[data-slot="button"]:not([data-variant="link"]):not([data-variant="ghost"]) {
+  border-radius: 999px;
+  font-weight: 750;
+  letter-spacing: .015em;
+}
+html.dark [data-slot="button"][data-variant="default"] {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid #d84b61;
+  background: #a7253a;
+  color: #fff;
+  transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+html.dark [data-slot="button"][data-variant="default"]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 1rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: #e44b61;
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform .5s cubic-bezier(.2, .8, .2, 1);
+  pointer-events: none;
+}
+html.dark [data-slot="button"][data-variant="default"]:is(:hover, :focus-visible) {
+  border-color: #ff8a9a;
+  background: #a7253a;
+  box-shadow: 0 10px 24px rgba(95, 13, 31, .26);
+  transform: translateY(-1px);
+}
+html.dark [data-slot="button"][data-variant="default"]:is(:hover, :focus-visible)::before {
+  transform: translate(-50%, -50%) scale(40);
+}
+
+:is(a, button, input, textarea, select):focus-visible {
+  outline: 3px solid #ff9ba9;
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .site-container { width: min(calc(100% - 2rem), 1232px); }
+  html.dark :is(.button-primary, .button-secondary, .partner-hero-link) { min-height: 3.4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.dark :is(.nav-cta, .button-primary, .button-secondary,
+    .partner-hero-link, .partners-invitation-link):is(:hover, :focus-visible),
+  html.dark [data-slot="button"][data-variant="default"]:is(:hover, :focus-visible) { transform: none; }
+}
