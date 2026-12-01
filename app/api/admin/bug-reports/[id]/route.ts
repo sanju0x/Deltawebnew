@@ -1,8 +1,8 @@
 import { readJsonObject } from "@/lib/request-json.js";
 import { adminWriteError } from "@/lib/admin-access";
 import { NextRequest, NextResponse } from "next/server";
-import { isDocumentId } from "@/lib/mysql";
-import { getDb } from "@/lib/mysql";
+import { isDocumentId } from "@/lib/mongo";
+import { getDb } from "@/lib/mongo";
 
 export async function PATCH(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const denied = await adminWriteError(request);

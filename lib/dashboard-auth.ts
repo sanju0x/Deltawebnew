@@ -1,6 +1,6 @@
 import { createHash, randomBytes } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
-import { getDb } from "@/lib/mysql";
+import { getDb } from "@/lib/mongo";
 import { openDiscordToken, sealDiscordToken } from "@/lib/dashboard-token";
 import { ADMIN_SESSION_COOKIE, getAdminSessionUserId, getAllowedDiscordUserIds } from "@/lib/admin-auth";
 import { canManageGuild } from "@/lib/server-config-schema";

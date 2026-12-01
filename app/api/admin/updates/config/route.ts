@@ -1,6 +1,6 @@
 import { readAdminInput, updateSettingsInput } from "@/lib/admin-input";
 import { NextResponse, type NextRequest } from "next/server";
-import { getDb } from "@/lib/mysql";
+import { getDb } from "@/lib/mongo";
 import { adminWriteError } from "@/lib/admin-access";
 
 export async function PUT(request: NextRequest) {

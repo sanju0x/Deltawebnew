@@ -1,7 +1,7 @@
 import { readAdminInput, premiumActionInput } from "@/lib/admin-input";
 import { NextRequest, NextResponse } from "next/server";
 import { verifyAdmin, adminWriteError } from "@/lib/admin-access";
-import { getDb } from "@/lib/mysql";
+import { getDb } from "@/lib/mongo";
 
 export async function GET() {
   if (!(await verifyAdmin())) {

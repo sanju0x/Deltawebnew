@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getDb } from "@/lib/mysql";
+import { getDb } from "@/lib/mongo";
 
 export async function GET() {
   try {

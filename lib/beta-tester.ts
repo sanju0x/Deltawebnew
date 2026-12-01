@@ -1,4 +1,4 @@
-import { getDb } from "@/lib/mysql";
+import { getDb } from "@/lib/mongo";
 
 export type BetaTester = { _id: string; grantedBy: string; grantedAt: number };
 

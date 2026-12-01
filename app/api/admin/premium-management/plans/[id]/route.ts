@@ -1,8 +1,8 @@
 import { readAdminInput, planInput } from "@/lib/admin-input";
 import { NextRequest, NextResponse } from "next/server";
 import { adminWriteError } from "@/lib/admin-access";
-import { getDb } from "@/lib/mysql";
-import { isDocumentId } from "@/lib/mysql";
+import { getDb } from "@/lib/mongo";
+import { isDocumentId } from "@/lib/mongo";
 
 export async function PATCH(
   request: NextRequest,

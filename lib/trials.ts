@@ -1,5 +1,5 @@
 import { recordActivity } from "@/lib/site-activity";
-import { getDb } from "@/lib/mysql";
+import { getDb } from "@/lib/mongo";
 import type { TrialStatus } from "./trial-types";
 
 type Claim = {
@@ -10,7 +10,7 @@ type Claim = {
   startNotifyAfter?: number | null; startNotifyLease?: string; startNotifyError?: string;
 };
 export async function trialDb() {
-  return getDb(process.env.TRIAL_SQL_NAMESPACE || "delta_trials");
+  return getDb(process.env.TRIAL_MONGODB_DATABASE || "delta_trials");
 }
 export async function trialCollections() {
   const db = await trialDb();

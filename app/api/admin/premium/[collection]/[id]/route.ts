@@ -1,8 +1,8 @@
 import { readAdminInput, premiumItemInput } from "@/lib/admin-input";
 import { NextRequest, NextResponse } from "next/server";
 import { adminWriteError } from "@/lib/admin-access";
-import { isDocumentId } from "@/lib/mysql";
-import { getDb } from "@/lib/mysql";
+import { isDocumentId } from "@/lib/mongo";
+import { getDb } from "@/lib/mongo";
 
 const collectionMap: Record<string, string> = {
   features: "premium_features",

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { dashboardError, DashboardError, dashboardSession, requireSameOrigin } from "@/lib/dashboard-auth";
-import { getDb } from "@/lib/mysql";
+import { getDb } from "@/lib/mongo";
 import { getTrialStatus } from "@/lib/trials";
 
 export async function GET(request: NextRequest) {

@@ -1,7 +1,7 @@
-import type { SqlDb } from "@/lib/mysql";
+import type { MongoDb } from "@/lib/mongo";
 
 // One persistent document per endpoint bounds storage and coordinates all instances.
-export async function submissionQuota(db: SqlDb, endpoint: string, maximum: number, now = Date.now()) {
+export async function submissionQuota(db: MongoDb, endpoint: string, maximum: number, now = Date.now()) {
   const window = Math.floor(now / 60000);
   const counters = db.collection<{ _id: string; window: number; count: number }>("website_submission_limits");
   const previous = await counters.findOneAndUpdate({ _id: endpoint }, [{

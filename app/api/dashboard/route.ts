@@ -1,6 +1,6 @@
 import { recordActivity } from "@/lib/site-activity";
 import { NextRequest, NextResponse } from "next/server";
-import { getDb } from "@/lib/mysql";
+import { getDb } from "@/lib/mongo";
 import { dashboardError, dashboardSession, managedGuilds } from "@/lib/dashboard-auth";
 import { getDiscordClientId } from "@/lib/admin-auth";
 import { managementRole } from "@/lib/server-config-schema";

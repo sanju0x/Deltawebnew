@@ -1,6 +1,6 @@
 import { readJsonObject } from "@/lib/request-json.js";
 import { NextRequest, NextResponse } from "next/server";
-import { getDb } from "@/lib/mysql";
+import { getDb } from "@/lib/mongo";
 import { ADMIN_SESSION_COOKIE, getAdminSessionUserId, getAllowedDiscordUserIds } from "@/lib/admin-auth";
 import { DashboardError, dashboardError, requireSameOrigin } from "@/lib/dashboard-auth";
 

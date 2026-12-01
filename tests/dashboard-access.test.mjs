@@ -31,7 +31,7 @@ async function setup({ signedIn = true, permissions = "32", adminId = null, allo
     "next/server": { NextRequest: class {}, NextResponse: { json: (body, init) => Response.json(body, init) } },
     "@/lib/admin-auth": { getDiscordClientId: () => "client", ADMIN_SESSION_COOKIE: "admin_session", getAdminSessionUserId: async () => adminId, getAllowedDiscordUserIds: () => new Set(allowAdmin && adminId ? [adminId] : []) },
     "@/lib/server-config-schema": schema,
-    "@/lib/mysql": { getDb: async () => ({ collection: (name) => {
+    "@/lib/mongo": { getDb: async () => ({ collection: (name) => {
       if (name === "tripwires") return { findOne: async () => tripwire, updateOne: async (filter, update) => { assert.equal(filter._id, guildId); tripwire = update.$set; } };
       if (name === "bot_blacklist") return { findOne: async () => null };
       if (name === "dashboard_sessions") return { findOne: async (filter) => signedIn && filter.tokenHash === createHash("sha256").update(token).digest("hex") ? session : null };

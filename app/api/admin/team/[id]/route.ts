@@ -1,8 +1,8 @@
 import { readAdminInput, teamInput } from "@/lib/admin-input";
 import { NextRequest, NextResponse } from "next/server";
 import { adminWriteError } from "@/lib/admin-access";
-import { isDocumentId } from "@/lib/mysql";
-import { getDb } from "@/lib/mysql";
+import { isDocumentId } from "@/lib/mongo";
+import { getDb } from "@/lib/mongo";
 import { normalizeTeamRoleCategory } from "@/lib/team-roles";
 
 export async function PATCH(

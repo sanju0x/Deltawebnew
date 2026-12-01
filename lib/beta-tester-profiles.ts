@@ -1,4 +1,4 @@
-import { getDb } from "@/lib/mysql";
+import { getDb } from "@/lib/mongo";
 import { discordAvatarUrl } from "@/lib/discord-avatar";
 
 export type TesterProfile = { displayName: string | null; username: string | null; avatarUrl: string | null };

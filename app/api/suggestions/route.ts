@@ -2,7 +2,7 @@ import { submissionQuota } from "@/lib/submission-quota";
 import { NextRequest, NextResponse } from "next/server";
 import { DashboardError, dashboardError } from "@/lib/dashboard-auth";
 import { readSubmission, submissionLimit } from "@/lib/public-submission";
-import { getDb } from "@/lib/mysql";
+import { getDb } from "@/lib/mongo";
 
 const limit = submissionLimit(6, 120);
 
