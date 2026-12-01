@@ -12,7 +12,7 @@ const guildId = "111111111111111111";
 const userId = "222222222222222222";
 const token = "a".repeat(64);
 const valid = { source: "spsearch", disabledCommands: ["warn"], customBot: false, nickname: "", bio: "", avatar: "", banner: "" };
-async function setup({ signedIn = true, permissions = "32", adminId = null, allowAdmin = false, offline = false, discordStatus = 200, guilds, roles, presentIds = [guildId] } = {}) {
+async function setup({ signedIn = true, permissions = "32", adminId = null, allowAdmin = false, offline = false, discordStatus = 200, guilds, roles, presentIds = [guildId], seenAt = new Date() } = {}) {
   let tripwire = null;
   let saved = null, writes = 0, permissionChecks = 0;
   const session = { userId, username: "Listener", avatar: "avatar-hash", accessToken: "server-only-token", expiresAt: new Date(Date.now() + 60000) };
@@ -35,7 +35,13 @@ async function setup({ signedIn = true, permissions = "32", adminId = null, allo
       if (name === "tripwires") return { findOne: async () => tripwire, updateOne: async (filter, update) => { assert.equal(filter._id, guildId); tripwire = update.$set; } };
       if (name === "bot_blacklist") return { findOne: async () => null };
       if (name === "dashboard_sessions") return { findOne: async (filter) => signedIn && filter.tokenHash === createHash("sha256").update(token).digest("hex") ? session : null };
-      if (name === "bot_guilds") return { find: () => ({ project: () => ({ toArray: async () => presentIds.map(id => ({ guildId: id })) }) }), findOne: async () => offline ? null : { name: "Test server", roles, channels: [{ id: "333333333333333333", name: "tripwire" }], configurableCommands: ["warn"], source: "ytsearch", disabledCommands: [] } };
+      if (name === "bot_guilds") return { find(filter) {
+        const ids = filter.$or[0].guildId.$in;
+        const rows = offline ? [] : presentIds.filter(id => ids.includes(id)).map(id => ({
+          guildId: id, seenAt, name: "Test server", roles, channels: [{ id: "333333333333333333", name: "tripwire" }], configurableCommands: ["warn"], source: "ytsearch", disabledCommands: []
+        }));
+        return { project: () => ({ toArray: async () => rows }), toArray: async () => rows };
+      } };
       if (name === "server_configs") return { createIndex: async () => {}, findOne: async () => saved,
         updateOne: async (filter, update) => { writes++; assert.equal(filter.guildId, guildId); saved = { ...saved, ...update.$setOnInsert };
           for (const [path, value] of Object.entries(update.$set)) {
@@ -207,4 +213,24 @@ test("automatic roles list includes hierarchy warnings and rejects roles Delta c
   assert.equal((await app.request({ ...valid, greetings: { autoRole: "lower", botRole: "lower" } })).status, 200);
   assert.equal(app.saved.greetings.autoRole, "lower");
   assert.equal(app.saved.greetings.botRole, "lower");
+});
+
+test("recent seconds and ISO heartbeats enable Manage and open settings", async () => {
+  for (const seenAt of [Math.floor(Date.now() / 1000), new Date().toISOString()]) {
+    const app = await setup({ seenAt });
+    const { guilds } = await (await app.getDashboard()).json();
+    assert.equal(guilds[0].available, true);
+    assert.equal(guilds[0].awaitingSync, false);
+    assert.equal((await app.request(valid, { method: "GET" })).status, 200);
+  }
+});
+
+test("a missed heartbeat awaits sync, while an unrecorded server needs setup", async () => {
+  for (const [presentIds, awaitingSync] of [[[guildId], true], [[], false]]) {
+    const app = await setup({ presentIds, seenAt: new Date(Date.now() - 300000) });
+    const { guilds } = await (await app.getDashboard()).json();
+    assert.equal(guilds[0].available, false);
+    assert.equal(guilds[0].awaitingSync, awaitingSync);
+    assert.equal((await app.request()).status, 409);
+  }
 });
