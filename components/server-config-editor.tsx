@@ -175,23 +175,23 @@ export function ServerConfigEditor({ guildId, admin = false, initialSection = "o
     </aside>}
     <div className="min-w-0 space-y-6">
     {loading ? <DeltaInlineLoader label="Loading server settings" /> : config && <>
-      <div className={`server-masthead flex flex-wrap items-start justify-between gap-4 rounded-xl border p-5 sm:p-6 ${admin ? "border-border/70 bg-card/70" : "border-white/10 bg-linear-to-r from-[#351b22] to-[#191517]"}`}>
-        <div className="flex min-w-0 items-center gap-4">
+      <div className={`server-masthead server-editor-header ${admin ? "border-border/70 bg-card/70" : ""}`}>
+        <div className="server-identity">
           <div className="grid size-12 shrink-0 place-items-center overflow-hidden rounded-xl border border-red-600/20 bg-red-600/10 text-xl font-black text-red-500">
             {cardIconUrl && cardIconUrl !== failedIconUrl
               ? <img src={cardIconUrl} alt="" width={48} height={48} className="size-full object-cover" onError={() => setFailedIconUrl(cardIconUrl)} />
               : (serverName || serverNavigation?.current.name || "D").slice(0, 1).toUpperCase()}
           </div>
-          <div className="min-w-0"><p className="text-xs font-semibold uppercase tracking-[0.18em] text-red-500">{serverNavigation ? "Server settings" : "Delta control center"}</p><h2 className="mt-1 truncate text-xl font-bold sm:text-2xl">{serverName || "Server settings"}</h2><p className="mt-1 text-xs text-muted-foreground">Server ID: {guildId}</p></div>
+          <div className="min-w-0"><h2>{serverName || "Server settings"}</h2><p>{serverNavigation ? "Server settings" : "Delta control center"} · ID {guildId}</p></div>
         </div>
-        <span className={`inline-flex items-center gap-2 rounded-full border px-3 py-2 text-xs font-semibold ${dirty ? "border-amber-500/25 bg-amber-500/10 text-amber-500" : config.status === "pending" ? "border-blue-500/25 bg-blue-500/10 text-blue-500" : config.status === "error" ? "border-destructive/25 bg-destructive/10 text-destructive" : "border-emerald-500/25 bg-emerald-500/10 text-emerald-500"}`}>
-          {dirty ? <CircleAlert className="size-4" /> : config.status === "pending" ? <Clock3 className="size-4" /> : config.status === "error" ? <CircleAlert className="size-4" /> : <CircleCheck className="size-4" />}
+        <span className={`server-sync-status ${dirty ? "server-sync-dirty" : config.status === "pending" ? "server-sync-pending" : config.status === "error" ? "server-sync-error" : "server-sync-saved"}`}>
+          {dirty ? <CircleAlert aria-hidden="true" /> : config.status === "pending" ? <Clock3 aria-hidden="true" /> : config.status === "error" ? <CircleAlert aria-hidden="true" /> : <CircleCheck aria-hidden="true" />}
           {dirty ? "Unsaved changes" : config.status === "pending" ? "Syncing with Delta" : config.status === "error" ? "Sync issue" : "Up to date"}
         </span>
       </div>
       {!serverNavigation && sectionNav}
       <div className="space-y-5">
-        <div className="flex items-center gap-3"><div className="grid size-10 place-items-center rounded-lg border border-red-900/40 bg-red-950/30"><Settings2 className="size-5 text-red-400" /></div>
+        <div className="server-editor-heading"><div><Settings2 aria-hidden="true" /></div>
           <div><h3 className="text-xl font-bold">{activeMeta.title}</h3><p className="text-sm text-white/45">{activeMeta.subtitle}</p></div></div>
         {activeSection === "overview" && serverNavigation && <section aria-label="Server modules" className="module-directory">
           {sections.filter(section => section.id !== "overview").map(({ id, icon: Icon }) => {
@@ -337,7 +337,7 @@ export function ServerConfigEditor({ guildId, admin = false, initialSection = "o
       </fieldset>}
       </div>
       <p role="status" aria-live="polite" className="mt-5 text-sm text-muted-foreground">{dirty ? "You have unsaved changes." : config.status === "pending" ? "Pending — waiting for Delta to apply your settings." : config.status === "error" ? "Some settings could not be applied. Save again to retry." : "Settings applied."}</p>
-      {(dirty || config.status === "error") && <div role="region" aria-label="Save server settings" className="fixed bottom-24 left-3 right-3 z-40 mx-auto max-w-xl rounded-2xl border border-red-500/30 bg-[#211719]/95 p-4 text-white shadow-[0_18px_65px_rgba(0,0,0,0.65)] backdrop-blur-xl sm:left-6 sm:right-6 lg:bottom-6">
+      {(dirty || config.status === "error") && <div role="region" aria-label="Save server settings" className="server-save-dock">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0"><p className="text-sm font-semibold">{dirty ? "Unsaved changes" : "Settings need attention"}</p><p className="mt-1 text-xs text-white/60">{dirty ? "Save or reset your changes." : "Retry saving to apply settings."}</p></div>
           <div className="flex shrink-0 items-center gap-2">

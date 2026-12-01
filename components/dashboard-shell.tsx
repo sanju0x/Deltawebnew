@@ -37,10 +37,10 @@ export function DashboardShell({ serverOpen = false, children, active, username,
           <div className="mt-auto space-y-3 pt-10">
             {active === "servers" && <div className="workspace-health"><span aria-hidden="true" /><div><strong>Workspace ready</strong><small>Server controls available</small></div></div>}
             {active === "servers" && <Link href="https://delta-bot.online/" className="flex min-h-11 items-center gap-3 rounded-xl border border-white/10 px-3 py-3 text-sm font-semibold text-white/75 transition-colors hover:border-red-500/40 hover:bg-red-950/30 hover:text-white"><Home className="size-[18px]" aria-hidden="true" />Back to Home</Link>}
-            {username && <div className="flex items-center gap-2 border-t border-white/10 pt-4">
+            {username && <div className="workspace-account">
               <span className="grid size-9 shrink-0 place-items-center overflow-hidden rounded-full bg-gradient-to-br from-red-500 to-red-900 text-sm font-bold">{avatarUrl ? <img src={avatarUrl} alt="" width={36} height={36} className="size-full object-cover" referrerPolicy="no-referrer" /> : username.slice(0,1).toUpperCase()}</span>
               <span className="min-w-0 flex-1 truncate text-xs font-semibold">{username}</span>
-              {onLogout && <button type="button" title="Sign out" aria-label="Sign out" disabled={loggingOut} onClick={onLogout} className="rounded-lg p-2 text-white/50 hover:bg-white/10 hover:text-white"><LogOut className="size-4" /></button>}
+              {onLogout && <button type="button" title="Sign out" aria-label={loggingOut ? "Signing out" : "Sign out"} disabled={loggingOut} onClick={onLogout}><LogOut className="size-4" aria-hidden="true" /></button>}
             </div>}
           </div>
         </aside>}
