@@ -46,9 +46,10 @@ export function ServerConfigEditor({ guildId, admin = false, initialSection = "o
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [syncCheckError, setSyncCheckError] = useState("");
   useEffect(() => {
     const controller = new AbortController();
-    setLoading(true); setConfig(null); setSavedConfig(null); setError(""); setNotice("");
+    setLoading(true); setConfig(null); setSavedConfig(null); setError(""); setNotice(""); setSyncCheckError("");
     fetch(endpoint, { headers: { "x-editor-open": "1" }, cache: "no-store", signal: controller.signal }).then(async (response) => {
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Could not load settings.");
@@ -63,19 +64,24 @@ export function ServerConfigEditor({ guildId, admin = false, initialSection = "o
   useEffect(() => {
     if (!config || busy) return;
     const controller = new AbortController();
+    let checking = false;
     const timer = setInterval(async () => {
+      if (checking) return;
+      checking = true;
       try {
         const response = await fetch(endpoint, { cache: "no-store", signal: controller.signal });
         const data = await response.json();
         if (!response.ok) throw new Error(data.error || "Could not check sync status.");
         if (!controller.signal.aborted) {
+          setSyncCheckError("");
           if (!dirty) { setConfig(data.config); setSavedConfig(data.config); }
           setRoles(data.roles || []); setChannels(data.channels || []); setEmojis(data.emojis || []);
           setMemberCount(data.memberCount || 0); setCanConfigureTripwire(data.canConfigureTripwire);
           const rule = { channelId: data.tripwire?.channelId || "", action: data.tripwire?.action || "timeout" };
           if (!dirty) { setSavedRule(rule); setChannelId(rule.channelId); setAction(rule.action); }
         }
-      } catch (e) { if (!controller.signal.aborted) setNotice(e instanceof Error ? e.message : "Could not check sync status."); }
+      } catch (e) { if (!controller.signal.aborted) setSyncCheckError(e instanceof Error ? e.message : "Could not check sync status."); }
+      finally { checking = false; }
     }, 15000);
     return () => { clearInterval(timer); controller.abort(); };
   }, [endpoint, config?.status, config?.revision, dirty, busy, loading]);
@@ -352,6 +358,7 @@ export function ServerConfigEditor({ guildId, admin = false, initialSection = "o
       {!dirty && config.error && <p role="alert" className="text-sm text-destructive">{config.error}</p>}
     </>}
     {notice && <p role="status" className="text-sm">{notice}</p>}
+    {syncCheckError && <p role="alert" className="text-sm text-amber-300">Could not refresh sync status: {syncCheckError}</p>}
     {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
     </div>
   </div>;

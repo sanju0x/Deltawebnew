@@ -8,25 +8,27 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { discordAvatarUrl } from "@/lib/discord-avatar";
 
-type Guild = { id: string; name: string; icon: string | null; role: string; available: boolean; awaitingSync: boolean };
+type Guild = { id: string; name: string; icon: string | null; role: string; available: boolean; memberCount: number };
 type Account = { clientId: string; user: { id: string; name: string; avatar: string | null }; guilds: Guild[] };
 
 export default function DashboardPage() {
   const [account, setAccount] = useState<Account | null>(null);
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState("");
   const [selected, setSelected] = useState<Guild | null>(null);
   const [welcomeGuild, setWelcomeGuild] = useState("");
   const [busy, setBusy] = useState(false);
   const [serverSearch, setServerSearch] = useState("");
-  const [filter, setFilter] = useState<"all" | "ready" | "sync" | "setup">("all");
+  const [filter, setFilter] = useState<"all" | "ready" | "setup">("all");
 
-  async function load(openOverview = false) {
-    setLoading(true);
+  async function load(background = false) {
+    if (background) setRefreshing(true);
+    else setLoading(true);
     setError("");
     try {
       const response = await fetch("/api/dashboard", { cache: "no-store" });
-      if (response.status === 401) { setAccount(null); return; }
+      if (response.status === 401) { setAccount(null); setSelected(null); return; }
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Could not load servers.");
       setAccount(data);
@@ -35,23 +37,27 @@ export default function DashboardPage() {
         const guild = (data.guilds as Guild[]).find(item => item.id === target && item.available);
         if (guild) setSelected(guild);
         else setError("This server is unavailable or you do not have access.");
-      } else if (openOverview && !new URLSearchParams(window.location.search).has("error")) {
-        setSelected((data.guilds as Guild[]).find(guild => guild.available) ?? null);
       }
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Could not load dashboard.");
     } finally {
       setLoading(false);
+      setRefreshing(false);
     }
   }
 
   useEffect(() => {
     setWelcomeGuild(new URLSearchParams(window.location.search).get("welcome") || "");
-    void load(true).then(() => {
+    void load().then(() => {
       const reason = new URLSearchParams(window.location.search).get("error");
       if (reason) setError(reason === "configuration" ? "Discord dashboard login is not configured yet." : "Discord login was cancelled or expired. Please sign in again.");
     });
   }, []);
+  useEffect(() => {
+    if (!account || selected) return;
+    const timer = window.setInterval(() => void load(true), 30000);
+    return () => window.clearInterval(timer);
+  }, [account, selected]);
 
   async function logout() {
     setBusy(true);
@@ -68,12 +74,10 @@ export default function DashboardPage() {
 
   const guilds = account?.guilds ?? [];
   const readyCount = guilds.filter(guild => guild.available).length;
-  const syncCount = guilds.filter(guild => guild.awaitingSync).length;
-  const setupCount = guilds.length - readyCount - syncCount;
   const query = serverSearch.trim().toLowerCase();
   const matches = guilds.filter(guild =>
     guild.name.toLowerCase().includes(query) &&
-    (filter === "all" || filter === (guild.available ? "ready" : guild.awaitingSync ? "sync" : "setup"))
+    (filter === "all" || guild.available === (filter === "ready"))
   ).sort((a, b) => Number(b.available) - Number(a.available) || a.name.localeCompare(b.name));
 
   return <DashboardShell serverOpen={!!selected} active="servers" username={account?.user.name} avatarUrl={account ? discordAvatarUrl(account.user.id, account.user.avatar) : null} onLogout={account ? () => void logout() : undefined} loggingOut={busy}>
@@ -93,14 +97,14 @@ export default function DashboardPage() {
       <header className="server-command-header">
         <div className="server-command-copy">
           <span className="server-command-icon" aria-hidden="true"><Server /></span>
-          <div><h1>Server control</h1><p>Choose a community, review its setup, and open the controls you need.</p></div>
+          <div><h1>Your servers</h1><p>Manage Delta in the communities you run. Connection status updates automatically.</p></div>
         </div>
         {account && <div className="server-command-actions">
-          <div className="server-readiness" aria-label={`${readyCount} of ${guilds.length} servers ready to manage`}>
-            <span className="server-readiness-dot" aria-hidden="true" /><span><strong>{readyCount}</strong> ready</span><span aria-hidden="true">/</span><span>{setupCount} need setup</span>{syncCount > 0 && <span>· {syncCount} awaiting sync</span>}
+          <div className="server-readiness" aria-label={`${readyCount} of ${guilds.length} servers connected to Delta`}>
+            <span className="server-readiness-dot" aria-hidden="true" /><span><strong>{readyCount}</strong> connected</span><span aria-hidden="true">/</span><span>{guilds.length - readyCount} unavailable</span>
           </div>
-          <Button variant="outline" className="server-refresh-button" onClick={() => void load()} disabled={loading}>
-            <RefreshCw aria-hidden="true" className={loading ? "animate-spin" : undefined} />{loading ? "Refreshing" : "Refresh"}
+          <Button variant="outline" className="server-refresh-button" onClick={() => void load(true)} disabled={loading || refreshing}>
+            <RefreshCw aria-hidden="true" className={refreshing ? "animate-spin" : undefined} />{refreshing ? "Refreshing" : "Refresh"}
           </Button>
         </div>}
       </header>
@@ -110,10 +114,10 @@ export default function DashboardPage() {
       : !account ? <div className="server-connect-card"><div className="server-connect-icon"><Server aria-hidden="true" /></div><div><h2>Connect your Discord account</h2><p>Sign in to see communities you own or have permission to manage. Delta requests only the access needed to show eligible servers.</p></div><a className="server-primary-action" href={`/api/dashboard/login?view=server${welcomeGuild ? `&welcome=${encodeURIComponent(welcomeGuild)}` : ""}`}>Continue with Discord <ArrowRight aria-hidden="true" /></a></div>
       : <section aria-label="Server directory" className="server-directory-panel">
           <div className="server-directory-toolbar">
-            <div className="server-directory-heading"><div><h2>Your communities</h2><p>{guilds.length} {guilds.length === 1 ? "server" : "servers"} available to this account</p></div><SlidersHorizontal aria-hidden="true" /></div>
+            <div className="server-directory-heading"><div><h2>Communities</h2><p>{guilds.length} {guilds.length === 1 ? "server" : "servers"} you can manage on Discord</p></div><SlidersHorizontal aria-hidden="true" /></div>
             <div className="server-directory-controls">
-              <div className="server-filter-group" role="group" aria-label="Filter by setup status">
-                {([ ["all", "All", guilds.length], ["ready", "Ready", readyCount], ["sync", "Awaiting sync", syncCount], ["setup", "Needs setup", setupCount] ] as const).map(([id, label, count]) => (
+              <div className="server-filter-group" role="group" aria-label="Filter by connection status">
+                {([ ["all", "All", guilds.length], ["ready", "Connected", readyCount], ["setup", "Unavailable", guilds.length - readyCount] ] as const).map(([id, label, count]) => (
                   <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)} className={`server-filter ${filter === id ? "server-filter-active" : ""}`}>{label} <span>{count}</span></button>
                 ))}
               </div>
@@ -132,11 +136,10 @@ function GuildRow({ guild, clientId, onManage }: { guild: Guild; clientId: strin
   const actionClass = "server-card-action";
   return <li className="server-directory-card">
     <span className="server-card-avatar">{guild.icon ? <img alt="" width={52} height={52} className="size-full object-cover" src={`https://cdn.discordapp.com/icons/${guild.id}/${guild.icon}.png?size=128`} /> : guild.name.slice(0, 2).toUpperCase()}</span>
-    <div className="server-card-body"><h3>{guild.name}</h3><p>{guild.role}</p></div>
-    <span className={`server-status ${guild.available ? "server-status-ready" : "server-status-setup"}`}>{guild.available ? <CheckCircle2 aria-hidden="true" /> : <CircleDashed aria-hidden="true" />}{guild.available ? "Ready" : guild.awaitingSync ? "Awaiting sync" : "Setup needed"}</span>
+    <div className="server-card-body"><h3>{guild.name}</h3><p>{guild.role}{guild.available ? guild.memberCount > 0 ? ` · ${guild.memberCount.toLocaleString()} members` : "" : " · Delta offline or not installed"}</p></div>
+    <span className={`server-status ${guild.available ? "server-status-ready" : "server-status-setup"}`}>{guild.available ? <CheckCircle2 aria-hidden="true" /> : <CircleDashed aria-hidden="true" />}{guild.available ? "Connected" : "Unavailable"}</span>
     {guild.available
       ? <button type="button" aria-label={`Manage ${guild.name}`} onClick={() => onManage(guild)} className={`${actionClass} server-card-action-primary`}>Manage <ArrowRight aria-hidden="true" /></button>
-      : guild.awaitingSync ? <span className="text-xs text-white/60">Refresh to check again</span>
-      : <a aria-label={`Set up ${guild.name}`} className={actionClass} href={`https://discord.com/oauth2/authorize?client_id=${encodeURIComponent(clientId)}&scope=bot%20applications.commands&permissions=0&guild_id=${guild.id}&disable_guild_select=true`}>Set up <Plus aria-hidden="true" /></a>}
+      : <a aria-label={`Invite Delta to ${guild.name}`} className={actionClass} href={`https://discord.com/oauth2/authorize?client_id=${encodeURIComponent(clientId)}&scope=bot%20applications.commands&permissions=0&guild_id=${guild.id}&disable_guild_select=true`}>Invite Delta <Plus aria-hidden="true" /></a>}
   </li>;
 }

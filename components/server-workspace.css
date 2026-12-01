@@ -74,7 +74,7 @@ main:not([data-server-workspace]) .workspace-crumb strong { color: #f7f4f5; font
 [data-server-workspace] .workspace-mobile-nav { bottom: max(.75rem,env(safe-area-inset-bottom)); border-color: #55363f; border-radius: 1rem; background: rgba(31,18,23,.96); }
 
 /* Directory command area */
-.server-command-header { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; margin-bottom: 1.25rem; padding: clamp(1.25rem,3vw,2rem); border: 1px solid #443138; border-radius: 1rem; background: #171214; box-shadow: 0 18px 55px rgba(0,0,0,.2); }
+.server-command-header { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; margin-bottom: 1.25rem; padding: clamp(1.25rem,3vw,2rem); border: 1px solid #443138; border-left: 3px solid #d84a64; border-radius: 1rem; background: #171214; box-shadow: 0 18px 55px rgba(0,0,0,.2); }
 .server-command-copy { display: flex; min-width: 0; align-items: center; gap: 1rem; }
 .server-command-icon { display: grid; width: 3rem; height: 3rem; flex: none; place-items: center; border-radius: .85rem; color: #ffd9df; background: #7d2134; box-shadow: inset 0 0 0 1px #a43a4f; }
 .server-command-icon svg { width: 1.25rem; height: 1.25rem; }
@@ -106,10 +106,11 @@ main:not([data-server-workspace]) .workspace-crumb strong { color: #f7f4f5; font
 .server-search > svg { position: absolute; z-index: 1; top: 50%; left: .85rem; width: 1rem; height: 1rem; transform: translateY(-50%); color: #9f8f95; pointer-events: none; }
 [data-server-workspace] .server-search-input { height: 2.75rem; border-color: #503a42; border-radius: .7rem; background: #0d0a0c; padding-left: 2.35rem; color: #fff; }
 [data-server-workspace] .server-search-input::placeholder { color: #9f9297; }
-.server-directory-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; padding: .9rem; }
-.server-directory-card { display: grid; min-width: 0; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: .9rem; padding: 1rem; border: 1px solid #3d2d33; border-radius: .9rem; background: #171315; transition: border-color .18s ease,background-color .18s ease,transform .18s ease; }
-.server-directory-card:hover,.server-directory-card:focus-within { border-color: #70434e; background: #1d1619; transform: translateY(-1px); }
-.server-card-avatar { display: grid; width: 3.25rem; height: 3.25rem; grid-row: span 2; place-items: center; overflow: hidden; border: 1px solid #5b424a; border-radius: .8rem; color: #fff; background: #34232a; font-weight: 850; }
+.server-directory-grid { display: grid; gap: 0; padding: .4rem 1.25rem; }
+.server-directory-card { display: grid; min-width: 0; grid-template-columns: auto minmax(0,1fr) minmax(7rem,auto) auto; align-items: center; gap: 1rem; padding: 1rem .25rem; border-bottom: 1px solid #35292d; background: transparent; transition: background-color .18s ease; }
+.server-directory-card:last-child { border-bottom: 0; }
+.server-directory-card:hover,.server-directory-card:focus-within { background: #1d1619; }
+.server-card-avatar { display: grid; width: 3.25rem; height: 3.25rem; place-items: center; overflow: hidden; border: 1px solid #5b424a; border-radius: .8rem; color: #fff; background: #34232a; font-weight: 850; }
 .server-card-body { min-width: 0; }
 .server-card-body h3 { overflow: hidden; color: #fff; font-size: .95rem; font-weight: 800; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
 .server-card-body p { margin-top: .25rem; color: #a99ca1; font-size: .72rem; }
@@ -118,7 +119,7 @@ main:not([data-server-workspace]) .workspace-crumb strong { color: #f7f4f5; font
 .server-status-ready { color: #8fe2b1; background: #173426; }
 .server-status-setup { color: #f0cf83; background: #3b2d16; }
 .server-primary-action,.server-card-action { display: inline-flex; min-height: 2.75rem; align-items: center; justify-content: center; gap: .45rem; border: 1px solid #644750; border-radius: .7rem; padding: .55rem .8rem; color: #f4ecef; background: #241a1e; font-size: .76rem; font-weight: 800; transition: background-color .18s ease,border-color .18s ease,transform .18s ease; }
-.server-card-action { grid-column: 2 / 4; }
+.server-card-action { min-width: 7.5rem; }
 .server-primary-action,.server-card-action-primary { border-color: #bb3b53; background: #a52e46; color: #fff; }
 .server-primary-action:hover,.server-card-action-primary:hover { border-color: #f05b72; background: #c53751; transform: translateY(-1px); }
 .server-card-action:hover { border-color: #8b5964; color: #fff; background: #302128; }
@@ -187,7 +188,8 @@ main:not([data-server-workspace]) .workspace-crumb strong { color: #f7f4f5; font
 @media (max-width: 920px) {
   .server-command-header { align-items: flex-start; flex-direction: column; }
   .server-command-actions { width: 100%; justify-content: space-between; }
-  .server-directory-grid { grid-template-columns: 1fr; }
+  .server-directory-card { grid-template-columns: auto minmax(0,1fr) auto; }
+  .server-card-action { grid-column: 2 / 4; justify-self: end; }
 }
 @media (max-width: 767px) {
   .server-command-header { padding: 1.15rem; }
