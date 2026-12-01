@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { discordAvatarUrl } from "@/lib/discord-avatar";
 
-type Guild = { id: string; name: string; icon: string | null; role: string; available: boolean };
+type Guild = { id: string; name: string; icon: string | null; role: string; available: boolean; awaitingSync: boolean };
 type Account = { clientId: string; user: { id: string; name: string; avatar: string | null }; guilds: Guild[] };
 
 export default function DashboardPage() {
@@ -19,7 +19,7 @@ export default function DashboardPage() {
   const [welcomeGuild, setWelcomeGuild] = useState("");
   const [busy, setBusy] = useState(false);
   const [serverSearch, setServerSearch] = useState("");
-  const [filter, setFilter] = useState<"all" | "ready" | "setup">("all");
+  const [filter, setFilter] = useState<"all" | "ready" | "sync" | "setup">("all");
 
   async function load(openOverview = false) {
     setLoading(true);
@@ -68,10 +68,12 @@ export default function DashboardPage() {
 
   const guilds = account?.guilds ?? [];
   const readyCount = guilds.filter(guild => guild.available).length;
+  const syncCount = guilds.filter(guild => guild.awaitingSync).length;
+  const setupCount = guilds.length - readyCount - syncCount;
   const query = serverSearch.trim().toLowerCase();
   const matches = guilds.filter(guild =>
     guild.name.toLowerCase().includes(query) &&
-    (filter === "all" || guild.available === (filter === "ready"))
+    (filter === "all" || filter === (guild.available ? "ready" : guild.awaitingSync ? "sync" : "setup"))
   ).sort((a, b) => Number(b.available) - Number(a.available) || a.name.localeCompare(b.name));
 
   return <DashboardShell serverOpen={!!selected} active="servers" username={account?.user.name} avatarUrl={account ? discordAvatarUrl(account.user.id, account.user.avatar) : null} onLogout={account ? () => void logout() : undefined} loggingOut={busy}>
@@ -95,7 +97,7 @@ export default function DashboardPage() {
         </div>
         {account && <div className="server-command-actions">
           <div className="server-readiness" aria-label={`${readyCount} of ${guilds.length} servers ready to manage`}>
-            <span className="server-readiness-dot" aria-hidden="true" /><span><strong>{readyCount}</strong> ready</span><span aria-hidden="true">/</span><span>{guilds.length - readyCount} need setup</span>
+            <span className="server-readiness-dot" aria-hidden="true" /><span><strong>{readyCount}</strong> ready</span><span aria-hidden="true">/</span><span>{setupCount} need setup</span>{syncCount > 0 && <span>· {syncCount} awaiting sync</span>}
           </div>
           <Button variant="outline" className="server-refresh-button" onClick={() => void load()} disabled={loading}>
             <RefreshCw aria-hidden="true" className={loading ? "animate-spin" : undefined} />{loading ? "Refreshing" : "Refresh"}
@@ -111,7 +113,7 @@ export default function DashboardPage() {
             <div className="server-directory-heading"><div><h2>Your communities</h2><p>{guilds.length} {guilds.length === 1 ? "server" : "servers"} available to this account</p></div><SlidersHorizontal aria-hidden="true" /></div>
             <div className="server-directory-controls">
               <div className="server-filter-group" role="group" aria-label="Filter by setup status">
-                {([ ["all", "All", guilds.length], ["ready", "Ready", readyCount], ["setup", "Needs setup", guilds.length - readyCount] ] as const).map(([id, label, count]) => (
+                {([ ["all", "All", guilds.length], ["ready", "Ready", readyCount], ["sync", "Awaiting sync", syncCount], ["setup", "Needs setup", setupCount] ] as const).map(([id, label, count]) => (
                   <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)} className={`server-filter ${filter === id ? "server-filter-active" : ""}`}>{label} <span>{count}</span></button>
                 ))}
               </div>
@@ -131,9 +133,10 @@ function GuildRow({ guild, clientId, onManage }: { guild: Guild; clientId: strin
   return <li className="server-directory-card">
     <span className="server-card-avatar">{guild.icon ? <img alt="" width={52} height={52} className="size-full object-cover" src={`https://cdn.discordapp.com/icons/${guild.id}/${guild.icon}.png?size=128`} /> : guild.name.slice(0, 2).toUpperCase()}</span>
     <div className="server-card-body"><h3>{guild.name}</h3><p>{guild.role}</p></div>
-    <span className={`server-status ${guild.available ? "server-status-ready" : "server-status-setup"}`}>{guild.available ? <CheckCircle2 aria-hidden="true" /> : <CircleDashed aria-hidden="true" />}{guild.available ? "Ready" : "Setup needed"}</span>
+    <span className={`server-status ${guild.available ? "server-status-ready" : "server-status-setup"}`}>{guild.available ? <CheckCircle2 aria-hidden="true" /> : <CircleDashed aria-hidden="true" />}{guild.available ? "Ready" : guild.awaitingSync ? "Awaiting sync" : "Setup needed"}</span>
     {guild.available
       ? <button type="button" aria-label={`Manage ${guild.name}`} onClick={() => onManage(guild)} className={`${actionClass} server-card-action-primary`}>Manage <ArrowRight aria-hidden="true" /></button>
+      : guild.awaitingSync ? <span className="text-xs text-white/60">Refresh to check again</span>
       : <a aria-label={`Set up ${guild.name}`} className={actionClass} href={`https://discord.com/oauth2/authorize?client_id=${encodeURIComponent(clientId)}&scope=bot%20applications.commands&permissions=0&guild_id=${guild.id}&disable_guild_select=true`}>Set up <Plus aria-hidden="true" /></a>}
   </li>;
 }

@@ -61,6 +61,21 @@ export async function managedGuilds(accessToken: string) {
   }
   throw new DashboardError("Too many servers to load. Contact support.", 503);
 }
+export function presenceFilter(ids: string[]) {
+  return { $or: [{ guildId: { $in: ids } }, { guildId: { $exists: false }, _id: { $in: ids } }] };
+}
+
+export function freshHeartbeat(seenAt: unknown, now = Date.now()) {
+  let time: number;
+  if (seenAt instanceof Date) time = seenAt.getTime();
+  else if (typeof seenAt === "number" || (typeof seenAt === "string" && /^\d+$/.test(seenAt))) {
+    time = Number(seenAt);
+    if (time < 1e11) time *= 1000;
+  } else if (typeof seenAt === "string") time = Date.parse(seenAt);
+  else return false;
+  return time > now - 120000 && time <= now + 120000;
+}
+
 export async function authorizeGuild(request: NextRequest, guildId: string, admin = false) {
   if (!/^\d{17,20}$/.test(guildId)) throw new DashboardError("Invalid server ID.");
   let userId: string;
@@ -78,7 +93,9 @@ export async function authorizeGuild(request: NextRequest, guildId: string, admi
     if (!guild) throw new DashboardError("You need Manage Server or Administrator permission.", 403);
     userId = session.userId;
   }
-  const presence = await (await getDb()).collection("bot_guilds").findOne({ guildId, seenAt: { $gt: new Date(Date.now() - 120000) } });
+  const records = await (await getDb()).collection("bot_guilds").find(presenceFilter([guildId])).toArray();
+  const presence = records.find(record => freshHeartbeat(record.seenAt));
+  if (records.length && !presence) throw new DashboardError("Waiting for Delta to sync this server. Refresh shortly.", 409);
   if (!presence) throw new DashboardError("Delta is offline or is not in this server. Invite Delta and try again.", 409);
   return { userId, presence, canConfigureTripwire };
 }
