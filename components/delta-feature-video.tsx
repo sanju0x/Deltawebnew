@@ -8,7 +8,7 @@ export function DeltaFeatureVideo() {
         <span><AudioLines size={18} aria-hidden="true" />15-second feature tour</span>
       </div>
       <div className="feature-film-player">
-        <video controls playsInline preload="none" poster="/media/delta-features-poster.png" width={1920} height={1080} aria-label="Delta feature tour: shared queues, audio effects, always-on rooms, and community controls" aria-describedby="feature-film-description">
+        <video autoPlay muted loop playsInline preload="auto" disablePictureInPicture disableRemotePlayback poster="/media/delta-features-poster.png" width={1920} height={1080} aria-label="Delta feature tour: shared queues, audio effects, always-on rooms, and community controls" aria-describedby="feature-film-description">
           <source src="/media/delta-features.mp4" type="video/mp4" />
           <p>Your browser does not support embedded video. <a href="/media/delta-features.mp4">Watch the Delta feature tour.</a></p>
         </video>
