@@ -1,73 +1,28 @@
 "use client";
-
 import "./server-workspace.css";
+import "./workspace-redesign.css";
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { useState } from "react";
-import { Bot, Headphones, Home, LifeBuoy, LogOut, Menu, Server, UserRound, X } from "lucide-react";
-
-type Section = "servers" | "account";
-type Props = { serverOpen?: boolean; children: ReactNode; active: Section; username?: string; avatarUrl?: string | null; onLogout?: () => void; loggingOut?: boolean };
-
-const navigation = [
-  { label: "Servers", href: "/server-dashboard", icon: Server, id: "servers" },
-  { label: "My account", href: "https://delta-bot.online/user-dashboard", icon: UserRound, id: "account" },
-  { label: "Commands", href: "https://delta-bot.online/commands", icon: Bot, id: "commands" },
-  { label: "Support", href: "https://delta-bot.online/support", icon: LifeBuoy, id: "support" },
-] as const;
-
-export function DashboardShell({ serverOpen = false, children, active, username, avatarUrl, onLogout, loggingOut }: Props) {
-  const [menuOpen, setMenuOpen] = useState(false);
-  return (
-    <main id="main-content" data-server-workspace={active === "servers" ? "" : undefined} className="min-h-screen bg-[#090909] px-3 py-3 text-[#f8f6ff] sm:px-6 sm:py-6 lg:px-8 lg:py-8">
-      <div className="workspace-frame mx-auto flex min-h-[calc(100vh-3rem)] max-w-[1500px] overflow-hidden rounded-[24px] border border-white/[0.07] bg-[#131112] shadow-[0_30px_100px_rgba(0,0,0,.55)]">
-        {!serverOpen && <aside className="workspace-rail hidden w-[230px] shrink-0 flex-col border-r border-white/[0.07] bg-[#171416] p-5 lg:flex">
-          <Link href="https://delta-bot.online/" className="workspace-brand mb-10 flex items-center gap-3 px-2" aria-label="Delta homepage">
-            <span className="workspace-brand-mark"><img src="/icon.svg" width={44} height={44} alt="" /></span>
-            <span className="workspace-brand-name">DELTA<span>.</span><small>Server control</small></span>
-          </Link>
-          <p className="mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.2em] text-white/35">Workspace</p>
-          <nav aria-label="Dashboard navigation" className="workspace-nav space-y-1.5">
-            {navigation.map(({ id, label, href, icon: Icon }) =>
-              <Link key={id} href={href} aria-current={id === active ? "page" : undefined}
-                className={`workspace-nav-link flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-all ${id === active ? "workspace-nav-link-active" : ""}`}>
-                <Icon className="size-[18px] shrink-0" /><span>{label}</span>
-              </Link>)}
-          </nav>
-          <div className="mt-auto space-y-3 pt-10">
-            {active === "servers" && <div className="workspace-health"><span aria-hidden="true" /><div><strong>Workspace ready</strong><small>Server controls available</small></div></div>}
-            {active === "servers" && <Link href="https://delta-bot.online/" className="flex min-h-11 items-center gap-3 rounded-xl border border-white/10 px-3 py-3 text-sm font-semibold text-white/75 transition-colors hover:border-red-500/40 hover:bg-red-950/30 hover:text-white"><Home className="size-[18px]" aria-hidden="true" />Back to Home</Link>}
-            {username && <div className="workspace-account">
-              <span className="grid size-9 shrink-0 place-items-center overflow-hidden rounded-full bg-gradient-to-br from-red-500 to-red-900 text-sm font-bold">{avatarUrl ? <img src={avatarUrl} alt="" width={36} height={36} className="size-full object-cover" referrerPolicy="no-referrer" /> : username.slice(0,1).toUpperCase()}</span>
-              <span className="min-w-0 flex-1 truncate text-xs font-semibold">{username}</span>
-              {onLogout && <button type="button" title="Sign out" aria-label={loggingOut ? "Signing out" : "Sign out"} disabled={loggingOut} onClick={onLogout}><LogOut className="size-4" aria-hidden="true" /></button>}
-            </div>}
-          </div>
-        </aside>}
-
-        <div className="min-w-0 flex-1 bg-[radial-gradient(ellipse_at_50%_0%,rgba(125,28,41,.22),transparent_48%)]">
-          <header className="workspace-topbar flex h-[76px] items-center justify-between gap-3 border-b border-white/[0.07] px-5 sm:px-8">
-            <div className="flex items-center gap-3">
-              <button type="button" className={`grid size-9 place-items-center rounded-lg border border-white/10 text-white/80 ${serverOpen ? "" : "lg:hidden"}`} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}</button>
-              <div className="workspace-crumb flex items-center gap-2">{active === "servers" ? <img src="/icon.svg" width={28} height={28} alt="" /> : <Headphones className="size-5 text-red-500" />}<span>DELTA</span><i aria-hidden="true" /><strong>{active === "servers" ? "SERVER CONTROL" : "ACCOUNT"}</strong></div>
-            </div>
-            <div className="flex min-w-0 items-center gap-3">
-              {active === "servers" ? <span className="hidden text-sm text-white/65 sm:inline">{username}</span> : <span className="hidden rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1.5 text-xs font-bold text-emerald-300 sm:inline-flex">Dashboard</span>}
-              {username && <span className="grid size-9 shrink-0 place-items-center overflow-hidden rounded-full bg-gradient-to-br from-red-500 to-red-900 text-sm font-bold" title={username}>{avatarUrl ? <img src={avatarUrl} alt="" width={36} height={36} className="size-full object-cover" referrerPolicy="no-referrer" /> : username.slice(0,1).toUpperCase()}</span>}
-            </div>
-          </header>
-          {menuOpen && <nav aria-label="Workspace menu" className={`grid gap-1 border-b border-white/10 bg-[#211719] p-3 ${serverOpen ? "" : "lg:hidden"}`}>
-            {serverOpen && <Link href="/" className="rounded-lg px-3 py-3 text-sm text-white/75">Home</Link>}
-            {navigation.map(({ id, href, label, icon: Icon }) => <Link key={id} href={href} onClick={() => setMenuOpen(false)} className={`flex items-center gap-3 rounded-lg px-3 py-3 text-sm ${id === active ? "bg-red-600 text-white" : "text-white/70 hover:bg-white/10"}`}><Icon className="size-4" />{label}</Link>)}
-            {onLogout && <button type="button" onClick={onLogout} disabled={loggingOut} className="flex items-center gap-3 rounded-lg px-3 py-3 text-left text-sm text-white/70"><LogOut className="size-4" />Sign out</button>}
-          </nav>}
-          <div className="workspace-content px-4 pb-24 pt-6 sm:px-8 sm:pt-8 lg:pb-10">{children}</div>
-        </div>
-      </div>
-      <nav aria-label="Mobile quick navigation" className="workspace-mobile-nav fixed inset-x-3 bottom-3 z-30 flex justify-around rounded-2xl border border-white/10 bg-[#201618]/95 p-2 shadow-2xl backdrop-blur-xl lg:hidden">
-        {active === "servers" && <Link href="https://delta-bot.online/" className="flex min-w-[65px] flex-col items-center gap-1 rounded-xl px-2 py-2 text-[10px] font-semibold text-white/55 hover:bg-white/10 hover:text-white"><Home className="size-5" aria-hidden="true" />Home</Link>}
-        {navigation.filter(({id}) => ["servers","account","support"].includes(id)).map(({id, href, label, icon: Icon})=><Link href={href} key={id} aria-current={id === active ? "page" : undefined} className={`flex min-w-[65px] flex-col items-center gap-1 rounded-xl px-2 py-2 text-[10px] font-semibold ${id === active ? "bg-[#8c1b2a] text-white" : "text-white/55"}`}><Icon className="size-5" />{label}</Link>)}
-      </nav>
-    </main>
-  );
+import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
+import { BookOpen, ChevronRight, Home, LifeBuoy, LogOut, Menu, Server, UserRound, X } from "lucide-react";
+import { BrandLogo } from "@/components/brand-logo";
+type Props = { serverOpen?:boolean; children:ReactNode; active:"servers"|"account"; username?:string; avatarUrl?:string|null; onLogout?:()=>void; loggingOut?:boolean };
+const navigation = [ {label:"Your servers",href:"/server-dashboard",icon:Server,id:"servers"}, {label:"Your account",href:"/user-dashboard",icon:UserRound,id:"account"}, {label:"Commands",href:"/commands",icon:BookOpen,id:"commands"}, {label:"Support",href:"/support",icon:LifeBuoy,id:"support"} ];
+export function DashboardShell({serverOpen=false,children,active,username,avatarUrl,onLogout,loggingOut}:Props) {
+  const [menuOpen,setMenuOpen]=useState(false);
+  const pathname=usePathname();
+  const menuButton=useRef<HTMLButtonElement>(null);
+  useEffect(()=>{setMenuOpen(false);},[pathname]);
+  useEffect(()=>{if(!menuOpen)return;function close(event:KeyboardEvent){if(event.key==="Escape"){setMenuOpen(false);menuButton.current?.focus();}}document.addEventListener("keydown",close);return()=>document.removeEventListener("keydown",close);},[menuOpen]);
+  const nav = <>{navigation.map(({id,href,label,icon:Icon})=><Link key={id} href={href} className={`workspace-nav-link ${id===active ? "workspace-nav-link-active" : ""}`} aria-current={id===active ? "page" : undefined} onClick={()=>setMenuOpen(false)}><Icon size={18} aria-hidden="true" />{label}</Link>)}</>;
+  return <main id="main-content" data-dashboard-shell={active} data-server-workspace={active==="servers" ? "" : undefined} className="dashboard-app">
+    <div className={`workspace-frame ${serverOpen ? "workspace-server-open" : ""}`}>
+      {!serverOpen && <aside className="workspace-rail"><Link href="/" className="dashboard-brand" aria-label="Delta home"><BrandLogo compact /></Link><p className="workspace-nav-label">Your workspace</p><nav className="workspace-nav" aria-label="Dashboard navigation">{nav}</nav><div className="workspace-rail-bottom"><Link href="/" className="workspace-nav-link"><Home size={18} aria-hidden="true" />Back to Delta</Link>{username && <div className="workspace-account"><span className="dashboard-user-avatar">{avatarUrl ? <img src={avatarUrl} alt="" width={36} height={36} referrerPolicy="no-referrer" /> : username.slice(0,1).toUpperCase()}</span><div><strong>{username}</strong><small>Discord account</small></div>{onLogout && <button type="button" aria-label={loggingOut ? "Signing out" : "Sign out"} disabled={loggingOut} onClick={onLogout}><LogOut size={17} aria-hidden="true" /></button>}</div>}</div></aside>}
+      <div className="dashboard-main"><header className="workspace-topbar"><div><button ref={menuButton} type="button" className={`workspace-menu-button ${serverOpen ? "server-menu-button" : ""}`} aria-label={menuOpen ? "Close workspace menu" : "Open workspace menu"} aria-expanded={menuOpen} aria-controls="workspace-mobile-menu" onClick={()=>setMenuOpen(value=>!value)}>{menuOpen ? <X size={20} /> : <Menu size={20} />}</button><Link href="/" className="dashboard-mobile-brand" aria-label="Delta home"><BrandLogo compact /></Link><span className="workspace-breadcrumb">Workspace<ChevronRight size={14} aria-hidden="true" /><strong>{active==="servers" ? "Your servers" : "Your account"}</strong></span></div><div className="workspace-topbar-account">{username ? <><span>{username}</span><span className="dashboard-user-avatar">{avatarUrl ? <img src={avatarUrl} alt="" width={36} height={36} /> : username.slice(0,1).toUpperCase()}</span></> : <span>Connect with Discord to get started</span>}</div></header>
+      {menuOpen && <nav id="workspace-mobile-menu" className="workspace-mobile-menu" aria-label="Workspace menu">{nav}<Link className="workspace-nav-link" href="/">Back to Delta</Link>{onLogout && <button type="button" className="workspace-nav-link" onClick={onLogout} disabled={loggingOut}><LogOut size={17} />Sign out</button>}</nav>}
+      <div className="workspace-content">{children}</div></div>
+    </div>
+    <nav className="workspace-mobile-nav" aria-label="Mobile quick navigation">{navigation.filter(item=>item.id!=="commands").map(({id,href,label,icon:Icon})=><Link key={id} href={href} aria-current={id===active ? "page" : undefined}><Icon size={19} aria-hidden="true" /><span>{label}</span></Link>)}</nav>
+  </main>;
 }

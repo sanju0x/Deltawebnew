@@ -48,7 +48,7 @@ export default async function AdminLoginPage({ searchParams }: LoginPageProps) {
   const missing = query.missing?.split(",").filter(Boolean) ?? configuration.missing;
 
   return (
-    <main className="relative grid min-h-dvh place-items-center overflow-hidden bg-background px-4 py-10 sm:px-6">
+    <main id="main-content" className="admin-login-page relative grid min-h-dvh place-items-center overflow-hidden bg-background px-4 py-10 sm:px-6">
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <div className="absolute -left-24 top-[-8rem] size-80 rounded-full bg-primary/15 blur-3xl" />
         <div className="absolute -right-24 bottom-[-9rem] size-96 rounded-full bg-[#ac2334]/15 blur-3xl" />

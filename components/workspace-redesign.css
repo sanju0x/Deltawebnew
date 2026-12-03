@@ -1,0 +1,111 @@
+/* A shared operational shell for server management and personal listening. */
+html [data-dashboard-shell] {
+  --background:#111315; --foreground:#eff0f2; --card:#1c1f23; --card-foreground:#eff0f2;
+  --muted:#282c31; --muted-foreground:#aeb4bf; --border:#363b43; --input:#414750;
+  --primary:#ff927f; --primary-foreground:#221713; --ring:#ffad9b;
+  min-height:100dvh; padding:0; color:var(--foreground); background:var(--background);
+}
+html [data-dashboard-shell] .workspace-frame { display:flex; max-width:none; min-height:100dvh; overflow:clip; margin:0; border:0; border-radius:0; box-shadow:none; background:var(--background); }
+html [data-dashboard-shell] .workspace-rail { display:flex; position:sticky; top:0; height:100dvh; width:15rem; flex-shrink:0; flex-direction:column; padding:1.75rem 1rem; border-right:1px solid var(--border); background:#181b1f; box-shadow:none; }
+html [data-dashboard-shell] .dashboard-brand { display:block; margin-bottom:3rem; padding:0 .5rem; }
+html [data-dashboard-shell] .brand-mark { border-radius:.5rem; background:#292c31; box-shadow:none; }
+html [data-dashboard-shell] .workspace-nav-label { margin:0 .75rem 1rem; color:#a5abb7; font-size:.75rem; font-weight:500; letter-spacing:0; }
+html [data-dashboard-shell] .workspace-nav { display:grid; gap:.35rem; }
+html [data-dashboard-shell] .workspace-nav-link { display:flex; align-items:center; gap:.75rem; width:100%; min-height:2.9rem; padding:.75rem; border:0; border-radius:.45rem; background:transparent; color:#bdc2cc; font-size:.875rem; font-weight:500; text-align:left; box-shadow:none; transition:color .18s,background .18s; }
+html [data-dashboard-shell] .workspace-nav-link:hover { color:#fff; background:#292e35; }
+html [data-dashboard-shell] .workspace-nav-link-active { background:#41302b; color:#ffc2b3; box-shadow:none; }
+html [data-dashboard-shell] .workspace-nav-link-active:hover { background:#50372f; }
+html [data-dashboard-shell] .workspace-rail-bottom { display:grid; gap:1rem; margin-top:auto; padding-top:2rem; }
+html [data-dashboard-shell] .workspace-account { display:flex; align-items:center; gap:.7rem; padding:1rem .5rem 0; border-top:1px solid var(--border); }
+html [data-dashboard-shell] .workspace-account > div { flex:1; min-width:0; }
+html [data-dashboard-shell] .workspace-account strong { display:block; overflow:hidden; color:#e9ebef; font-size:.8rem; font-weight:550; text-overflow:ellipsis; white-space:nowrap; }
+html [data-dashboard-shell] .workspace-account small { display:block; margin-top:.3rem; font-size:.7rem; color:#a8afba; }
+html [data-dashboard-shell] .workspace-account > button { display:grid; place-items:center; min-width:2.75rem; min-height:2.75rem; color:#bdc4ce; border-radius:.4rem; }.workspace-account > button:hover { background:#32363e; }
+html [data-dashboard-shell] .dashboard-user-avatar { display:grid; flex-shrink:0; place-items:center; width:2.25rem; height:2.25rem; border-radius:50%; overflow:hidden; background:#655047; color:#ffe5db; font-size:.85rem; font-weight:600; }
+html [data-dashboard-shell] .dashboard-user-avatar img { width:100%; height:100%; object-fit:cover; }
+html [data-dashboard-shell] .dashboard-main { flex:1; min-width:0; background:var(--background); }
+html [data-dashboard-shell] .workspace-topbar { position:sticky; top:0; z-index:30; display:flex; align-items:center; justify-content:space-between; gap:1rem; height:4.75rem; padding:0 2rem; border-bottom:1px solid var(--border); background:#171a1e; backdrop-filter:none; }
+html [data-dashboard-shell] .workspace-topbar > div:first-child { display:flex; align-items:center; gap:1rem; min-width:0; }
+html [data-dashboard-shell] .workspace-breadcrumb { display:flex; align-items:center; gap:.65rem; color:#a2aab6; font-size:.8rem; white-space:nowrap; }
+html [data-dashboard-shell] .workspace-breadcrumb strong { color:#e5e8ed; font-weight:500; }
+html [data-dashboard-shell] .workspace-topbar-account { display:flex; align-items:center; gap:.75rem; min-width:0; font-size:.8rem; color:#adb4bf; }
+html [data-dashboard-shell] .workspace-menu-button { display:none; place-items:center; width:2.75rem; height:2.75rem; border:1px solid var(--border); border-radius:.45rem; color:#e4e8ed; }
+html [data-dashboard-shell] .workspace-menu-button.server-menu-button { display:grid; }
+html [data-dashboard-shell] .dashboard-mobile-brand { display:none; }
+html [data-dashboard-shell] .workspace-content { width:100%; max-width:90rem; padding:2rem; margin-inline:auto; padding-bottom:4rem; }
+html [data-dashboard-shell] .workspace-mobile-menu { display:grid; position:relative; z-index:25; gap:.3rem; border-bottom:1px solid var(--border); padding:1rem; background:#1b1f24; }
+html [data-dashboard-shell] .workspace-mobile-nav { display:none; }
+html [data-dashboard-shell] h1 { color:#f2f3f5; font-family:var(--body-type); font-size:2rem; line-height:1.2; font-weight:600; letter-spacing:-.03em; }
+html [data-dashboard-shell] h2,html [data-dashboard-shell] h3 { font-family:var(--body-type); letter-spacing:-.02em; }
+html [data-dashboard-shell] :is(.text-white\/35,.text-white\/40,.text-white\/45,.text-white\/50,.text-white\/55) { color:var(--muted-foreground); }
+html [data-dashboard-shell] :is(button,[data-slot=button],input,select,textarea,[data-slot=select-trigger]) { border-radius:.45rem; }
+html [data-dashboard-shell] [data-slot=card] { background:var(--card); border:1px solid var(--border); box-shadow:none; border-radius:.75rem; }
+html [data-dashboard-shell] input::placeholder { color:#a0a9b7; }
+html [data-dashboard-shell] .server-command-header { align-items:flex-start; padding:0 0 1.75rem; margin-bottom:2rem; background:transparent; border:0; border-bottom:1px solid var(--border); border-radius:0; box-shadow:none; }
+html [data-dashboard-shell] .server-command-icon { display:none; }
+html [data-dashboard-shell] .server-command-copy p { margin-top:.75rem; color:var(--muted-foreground); font-size:.95rem; line-height:1.7; }
+html [data-dashboard-shell] .server-command-actions { align-self:center; }
+html [data-dashboard-shell] .server-readiness { border:0; background:transparent; font-size:.8rem; color:#b6beca; }
+html [data-dashboard-shell] .server-readiness-dot { background:#a7ceaf; box-shadow:none; }
+html [data-dashboard-shell] .server-refresh-button { background:#252b32; color:#e2e7ee; border-color:#434b57; border-radius:.45rem; }
+html [data-dashboard-shell] .server-directory-panel { border:1px solid var(--border); border-radius:.75rem; background:var(--card); }
+html [data-dashboard-shell] .server-directory-toolbar { padding:1.5rem; background:var(--card); border-color:var(--border); }
+html [data-dashboard-shell] .server-directory-heading h2 { font-size:1.15rem; font-weight:600; }
+html [data-dashboard-shell] .server-directory-heading p { color:var(--muted-foreground); font-size:.85rem; line-height:1.6; }
+html [data-dashboard-shell] .server-filter-group { padding:.25rem; border:1px solid var(--border); background:#12161a; border-radius:.5rem; }
+html [data-dashboard-shell] .server-filter { border-radius:.3rem; color:#bac2cd; font-size:.8rem; }
+html [data-dashboard-shell] .server-filter-active { color:#ffc1b0; background:#3e302c; box-shadow:none; }
+html [data-dashboard-shell] .server-search-input { background:#11161b; border-color:#434b55; color:#eff2f8; border-radius:.45rem; }
+html [data-dashboard-shell] .server-directory-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; padding:1.25rem; }
+html [data-dashboard-shell] .server-directory-card { display:grid; grid-template-columns:auto minmax(0,1fr); gap:1rem; padding:1.25rem; border:1px solid var(--border); border-radius:.65rem; background:#20252b; box-shadow:none; }
+html [data-dashboard-shell] .server-directory-card:hover { border-color:#63616a; background:#262b33; transform:translateY(-2px); }
+html [data-dashboard-shell] .server-card-avatar { width:3rem; height:3rem; border-radius:.6rem; color:#ffcebd; background:#58443d; }
+html [data-dashboard-shell] .server-card-body h3 { font-size:1rem; font-weight:600; }.server-card-body p { line-height:1.6; }
+html [data-dashboard-shell] .server-card-body p { font-size:.8rem; color:var(--muted-foreground); }
+html [data-dashboard-shell] .server-status { width:fit-content; border-radius:.35rem; font-size:.75rem; }
+html [data-dashboard-shell] .server-status-ready { color:#b1d3b8; background:#263c32; border-color:#42604d; }
+html [data-dashboard-shell] .server-status-setup { color:#c3c8d3; background:#30353e; border-color:#4c5360; }
+html [data-dashboard-shell] .server-card-action { justify-self:end; align-self:center; min-height:2.75rem; padding:.65rem .9rem; border-radius:.4rem; border-color:#535d6a; background:#2a313b; color:#e7ecf4; font-size:.8rem; }
+html [data-dashboard-shell] .server-card-action-primary,html [data-dashboard-shell] .server-primary-action { background:var(--primary); border:1px solid transparent; color:var(--primary-foreground); border-radius:.45rem; box-shadow:none; font-weight:600; text-transform:none; letter-spacing:0; }
+html [data-dashboard-shell] .server-primary-action::before { display:none; }
+html [data-dashboard-shell] .server-primary-action:hover { background:#ffad99; color:#251812; }
+html [data-dashboard-shell] .server-connect-card { display:flex; flex-direction:column; align-items:flex-start; max-width:44rem; margin:2rem auto; padding:3rem; border:1px solid var(--border); border-radius:.75rem; background:var(--card); text-align:left; box-shadow:none; }
+html [data-dashboard-shell] .server-connect-icon { color:#ffb49f; background:#44322c; border:0; border-radius:.75rem; }
+html [data-dashboard-shell] .server-connect-card h2 { max-width:28ch; font-size:1.5rem; font-weight:600; }
+html [data-dashboard-shell] .server-connect-card p { max-width:55ch; margin-top:1rem; color:var(--muted-foreground); font-size:.95rem; line-height:1.8; }
+html [data-dashboard-shell] .server-connect-card .server-primary-action { margin-top:2rem; }
+html [data-dashboard-shell] .server-empty-state { color:#f1f3f7; background:transparent; }.server-empty-state p { line-height:1.8; }
+html [data-dashboard-shell] .server-error-banner { background:#382724; color:#ffb9a8; border-color:#795347; border-radius:.5rem; }
+html [data-dashboard-shell] .server-loading-card { background:var(--card); border-color:var(--border); border-radius:.75rem; }
+html [data-dashboard-shell=account] .workspace-content > section,html [data-dashboard-shell=account] .workspace-content > div > section { background:var(--card); border-color:var(--border); border-radius:.75rem; }
+html [data-dashboard-shell=account] .workspace-content h3 { font-size:1.1rem; }
+html [data-dashboard-shell=account] .workspace-content .blur-3xl { display:none; }
+html [data-dashboard-shell=account] .workspace-content article { background:#242a31; border-color:#424a56; border-radius:.6rem; }
+html [data-dashboard-shell=account] .workspace-content article > div:first-child { background:#3d4548; }
+html [data-dashboard-shell=account] .workspace-content > section.max-w-lg { margin:2rem auto; padding:2.5rem; max-width:44rem; }
+.dashboard-skeleton { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
+.dashboard-skeleton > div { min-height:12rem; border:1px solid #3c434d; border-radius:.75rem; background:#252a31; animation:dashboard-breathe 1.5s ease-in-out infinite alternate; }
+@keyframes dashboard-breathe { to { opacity:.5; } }
+@media(max-width:1200px) { html [data-dashboard-shell] .workspace-rail { width:13rem; }html [data-dashboard-shell] .workspace-content { padding:1.5rem; }.server-command-actions { flex-wrap:wrap; }html [data-dashboard-shell] .server-directory-grid { grid-template-columns:1fr; } }
+@media(max-width:1023px) { html [data-dashboard-shell] .workspace-rail { display:none; }html [data-dashboard-shell] .workspace-menu-button { display:grid; }html [data-dashboard-shell] .workspace-topbar { height:4.5rem; padding:0 1.5rem; }html [data-dashboard-shell] .workspace-mobile-nav { position:fixed; inset:auto 1rem max(.75rem,env(safe-area-inset-bottom)); z-index:40; display:flex; justify-content:space-around; gap:.5rem; padding:.5rem; border:1px solid #444d59; border-radius:.75rem; background:#1d232a; box-shadow:0 8px 24px #0005; backdrop-filter:none; }html [data-dashboard-shell] .workspace-mobile-nav a { display:flex; flex:1; align-items:center; justify-content:center; gap:.5rem; min-height:2.75rem; padding:.5rem; border-radius:.4rem; font-size:.75rem; color:#b9c1cd; }html [data-dashboard-shell] .workspace-mobile-nav a[aria-current=page] { color:#ffbaa6; background:#3d302b; }html [data-dashboard-shell] .workspace-content { padding-bottom:7rem; } }
+@media(max-width:650px) { html [data-dashboard-shell] .workspace-topbar { padding:0 1rem; }html [data-dashboard-shell] .workspace-breadcrumb { font-size:.7rem; }html [data-dashboard-shell] .workspace-topbar-account > span:first-child { display:none; }html [data-dashboard-shell] .workspace-content { padding:1.5rem 1rem 7rem; }html [data-dashboard-shell] h1 { font-size:1.75rem; }html [data-dashboard-shell] .server-command-header { flex-direction:column; gap:1rem; }html [data-dashboard-shell] .server-command-actions { width:100%; justify-content:space-between; }html [data-dashboard-shell] .server-readiness { padding:0; }html [data-dashboard-shell] .server-connect-card { padding:1.5rem; margin-top:0; }html [data-dashboard-shell] .server-directory-toolbar { padding:1rem; }html [data-dashboard-shell] .server-directory-grid { padding:.75rem; gap:.75rem; }html [data-dashboard-shell] .server-directory-controls { grid-template-columns:1fr; display:grid; }html [data-dashboard-shell] .server-filter-group { display:flex; width:100%; }html [data-dashboard-shell] .server-filter { flex:1; min-width:0; padding:.5rem; font-size:.75rem; }html [data-dashboard-shell] .workspace-mobile-nav a { flex-direction:column; gap:.25rem; font-size:.7rem; }html [data-dashboard-shell] .workspace-mobile-nav { padding:.35rem; }html [data-dashboard-shell=account] .workspace-content > section.max-w-lg { padding:1.5rem; }.dashboard-skeleton { grid-template-columns:1fr; } }
+@media(prefers-reduced-motion:reduce) { .dashboard-skeleton > div { animation:none; }html [data-dashboard-shell] .server-directory-card:hover { transform:none; } }
+
+/* Open-server settings inherit the same surface and state vocabulary. */
+html [data-dashboard-shell] .server-sidebar { border-color:var(--border); border-radius:.65rem; background:var(--card); }
+html [data-dashboard-shell] .server-sidebar > button:first-of-type { background:#282e35; border-radius:.5rem; }
+html [data-dashboard-shell] .server-sidebar nav { border-color:var(--border); }
+html [data-dashboard-shell] .server-sidebar nav button { color:#bbc3ce; border-radius:.4rem; font-size:.85rem; }
+html [data-dashboard-shell] .server-sidebar nav button[aria-current] { background:#44322c; color:#ffc4b3; box-shadow:none; }
+html [data-dashboard-shell] .server-masthead { border-color:var(--border); border-radius:.75rem; background:var(--card); box-shadow:none; }
+html [data-dashboard-shell] .server-identity h2 { font-size:1.4rem; font-weight:600; }
+html [data-dashboard-shell] .server-identity p,html [data-dashboard-shell] .server-editor-heading p { color:var(--muted-foreground); font-size:.8rem; line-height:1.7; }
+html [data-dashboard-shell] .server-editor-heading > div:first-child { background:#44342f; color:#ffc4b3; }
+html [data-dashboard-shell] .module-link { border-color:var(--border); border-radius:.65rem; background:var(--card); }
+html [data-dashboard-shell] .module-link:hover { background:#292f37; border-color:#686773; }
+html [data-dashboard-shell] .module-link small { color:var(--muted-foreground); font-size:.8rem; line-height:1.7; }
+html [data-dashboard-shell] .module-icon { color:#ffb49e; }
+html [data-dashboard-shell] .server-layout fieldset.bg-card,html [data-dashboard-shell] .server-layout fieldset .bg-card { border-color:var(--border); border-radius:.65rem; background:var(--card); }
+html [data-dashboard-shell] .server-layout legend { color:#ffbdac; }
+html [data-dashboard-shell] .server-save-dock { border:1px solid #8c6a5b; border-radius:.75rem; background:#292c30; box-shadow:0 12px 32px #0005; backdrop-filter:none; }
+html [data-dashboard-shell] .server-layout [aria-label="Save server settings"] { border-color:#a78372; }

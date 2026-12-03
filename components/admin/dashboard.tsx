@@ -41,7 +41,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { PageBanner } from "@/components/page-banner";
-import { AudioLines, Grid2X2, SlidersHorizontal } from "lucide-react";
+import { AudioLines, Grid2X2, SlidersHorizontal, ChevronDown } from "lucide-react";
 import { RuntimeMonitor } from "./runtime-monitor";
 import { BrandLogo } from "@/components/brand-logo";
 import { NewsManager } from "./news-manager";
@@ -92,6 +92,7 @@ const statusIcons: Record<string, React.ReactNode> = {
 };
 
 export function AdminDashboard() {
+  const [activeSection, setActiveSection] = useState("bugs");
   const [reports, setReports] = useState<BugReport[]>([]);
   const [loading, setLoading] = useState(true);
   const [statusFilter, setStatusFilter] = useState<string>("all");
@@ -168,16 +169,17 @@ export function AdminDashboard() {
 
           <div className="flex items-center gap-4">
             <Badge variant="outline" className="rounded-full border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-emerald-400">
-              Discord verified
+              Admin access
             </Badge>
           </div>
         </div>
       </header>
 
-      <main className="site-container py-8">
-        <PageBanner icon={<SlidersHorizontal />} eyebrow="Delta administration" title="Control room" description="Review reports, manage access, and publish updates for your community." />
+      <main id="main-content" className="site-container admin-main">
+        <PageBanner icon={<SlidersHorizontal />} title="Your control room." description="Review reports, manage access, and publish updates for your community." />
         
-        <Tabs defaultValue="bugs" className="space-y-6">
+        <Tabs value={activeSection} onValueChange={setActiveSection} orientation="vertical" className="admin-layout">
+          <div className="admin-mobile-navigation"><label htmlFor="admin-section">Manage</label><div className="admin-select-wrap"><select id="admin-section" value={activeSection} onChange={event => setActiveSection(event.target.value)}>{[["bugs","Bug reports"],["maintenance","Maintenance"],["news","News"],["status","Bot status"],["updates","Updates"],["team","Team"],["partners","Partners"],["premium","Premium"],["blacklist","Blacklist"],["activity","Activity"],["analytics","Bot analytics"],["trials","No-prefix trials"],["audio","Lavalink monitor"],["shards","Shard manager grid"]].map(([value,label]) => <option key={value} value={value}>{label}</option>)}</select><ChevronDown size={17} aria-hidden="true" /></div></div>
           <TabsList aria-label="Administration sections" className="admin-tabs">
             <TabsTrigger value="maintenance" className="admin-tab"><SlidersHorizontal /><span>Maintenance</span></TabsTrigger>
             <TabsTrigger value="bugs" className="admin-tab">

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight, Building2, Check, ExternalLink, Handshake, MessageCircle, RefreshCw, Users } from "lucide-react";
+import { PageIntro } from "@/components/page-intro";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { webLink } from "@/lib/web-link";
@@ -131,27 +132,9 @@ export default function PartnersPage() {
   const hasPartners = partners.length > 0;
 
   return (
-    <main className="partners-page">
+    <main id="main-content" className="public-main partners-page">
       <Header />
-      <section className="partners-hero" aria-labelledby="partners-title">
-        <div className="partners-hero-orbit partners-hero-orbit-one" aria-hidden="true" /><div className="partners-hero-orbit partners-hero-orbit-two" aria-hidden="true" />
-        <div className="site-container partners-hero-layout">
-          <div className="partners-hero-copy">
-            <h1 id="partners-title">Better music communities are built together.</h1>
-            <p>Meet the teams, platforms, and communities helping Delta make every Discord room sound better.</p>
-            <div className="partners-hero-actions">
-              <a href="#partner-directory" className="partner-hero-link partner-hero-link-primary">Meet our partners <ArrowDown aria-hidden="true" /></a>
-              <Link href="/support" className="partner-hero-link partner-hero-link-secondary">Work with Delta <ArrowUpRight aria-hidden="true" /></Link>
-            </div>
-          </div>
-          <div className="partners-hero-stage" aria-hidden="true">
-            <div className="partners-stage-core"><Handshake /></div>
-            <div className="partners-stage-node partners-stage-node-one"><Building2 /></div><div className="partners-stage-node partners-stage-node-two"><Users /></div><div className="partners-stage-node partners-stage-node-three"><MessageCircle /></div>
-            <span className="partners-stage-line partners-stage-line-one" /><span className="partners-stage-line partners-stage-line-two" /><span className="partners-stage-line partners-stage-line-three" />
-          </div>
-        </div>
-      </section>
-
+      <div className="site-container"><PageIntro id="partners-title" title="Better, together." description="Meet the teams, platforms, and communities helping Delta make Discord a better place to listen." action={<Link href="/support" className="button-secondary">Partner with Delta</Link>} /></div>
       <section className="partners-directory" id="partner-directory" aria-labelledby="directory-title">
         <div className="site-container">
           <div className="partners-section-heading">

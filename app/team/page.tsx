@@ -16,6 +16,7 @@ import {
   UsersRound,
 } from "lucide-react";
 
+import { PageIntro, PageState } from "@/components/page-intro";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import {
@@ -81,46 +82,15 @@ const roleConfig: Record<TeamRoleCategory, RoleVisual> = {
   },
 };
 
-const defaultTeamRoles: Array<{ title: TeamRoleCategory; members: TeamMember[] }> = [
-  { title: "Project Owner", members: [{ name: "Delta", avatar: "DL", role: "Project Owner" }] },
-  {
-    title: "Lead Developer",
-    members: [
-      { name: "SANJU", avatar: "SJ", role: "Lead Developer" },
-      { name: "Emma Script", avatar: "ES", role: "Backend Developer" },
-    ],
-  },
-  {
-    title: "Project Manager",
-    members: [
-      { name: "Sarah Storm", avatar: "SS", role: "Project Manager" },
-      { name: "Tom Wise", avatar: "TW", role: "Operations Manager" },
-    ],
-  },
-  {
-    title: "Creative Director",
-    members: [
-      { name: "Nina Guide", avatar: "NG", role: "Creative Director" },
-      { name: "Oscar Fair", avatar: "OF", role: "Visual Designer" },
-    ],
-  },
-  {
-    title: "Audio Server Manager",
-    members: [
-      { name: "Dave Sound", avatar: "DS", role: "Audio Lead" },
-      { name: "Ray Bass", avatar: "RB", role: "Server Manager" },
-    ],
-  },
-];
-
-const waveform = [34, 58, 82, 48, 72, 96, 64, 42, 76, 54, 88, 68, 38, 62, 92, 56, 78, 44];
-
 export default function TeamPage() {
   const [teamMembers, setTeamMembers] = useState<TeamMember[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const [retry, setRetry] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
+    setLoading(true); setError(false);
 
     const fetchTeam = async () => {
       try {
@@ -129,13 +99,13 @@ export default function TeamPage() {
           signal: controller.signal,
         });
 
-        if (!response.ok) return;
+        if (!response.ok) throw new Error("Could not load the team");
 
         const data = await response.json();
         if (Array.isArray(data.data)) setTeamMembers(data.data);
       } catch (error) {
         if (error instanceof DOMException && error.name === "AbortError") return;
-        console.error("Failed to fetch team:", error);
+        if (!controller.signal.aborted) setError(true);
       } finally {
         if (!controller.signal.aborted) setLoading(false);
       }
@@ -143,10 +113,10 @@ export default function TeamPage() {
 
     fetchTeam();
     return () => controller.abort();
-  }, []);
+  }, [retry]);
 
   const sections = useMemo(() => {
-    if (teamMembers.length === 0) return defaultTeamRoles;
+    if (teamMembers.length === 0) return [];
 
     const grouped = teamMembers.reduce((acc, member) => {
       const category = normalizeTeamRoleCategory(member.roleCategory || "");
@@ -169,70 +139,14 @@ export default function TeamPage() {
     <div className="flex min-h-dvh flex-col bg-background text-foreground">
       <Header />
 
-      <main id="main-content" className="team-page flex-1 overflow-hidden">
-        <section className="team-studio-hero" aria-labelledby="team-heading">
-          <div className="team-paper-grid" aria-hidden="true" />
-          <div className="team-orb team-orb-one" aria-hidden="true" />
-          <div className="team-orb team-orb-two" aria-hidden="true" />
-
-          <div className="site-container team-hero-layout">
-            <div className="team-hero-copy">
-              <h1 id="team-heading">
-                Meet the people
-                <span>behind the beat.</span>
-              </h1>
-              <p>
-                A compact crew of builders, listeners, and creative minds making every Delta session feel effortless.
-              </p>
-
-              <div className="team-hero-meta" aria-label="Team overview">
-                <div>
-                  <strong>{String(memberCount).padStart(2, "0")}</strong>
-                  <span>People</span>
-                </div>
-                <div>
-                  <strong>{String(sections.length).padStart(2, "0")}</strong>
-                  <span>Disciplines</span>
-                </div>
-                <div>
-                  <strong>01</strong>
-                  <span>Shared rhythm</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="team-console" aria-label="Delta studio: one team, always listening">
-              <div className="team-console-topline">
-                <span><i aria-hidden="true" /> Delta studio</span>
-                <span>Live roster</span>
-              </div>
-              <div className="team-console-copy">
-                <p>One team</p>
-                <strong>Always listening.</strong>
-              </div>
-              <div className="team-sound-wave" aria-hidden="true">
-                {waveform.map((height, index) => (
-                  <span key={index} style={{ height: `${height}%` }} />
-                ))}
-              </div>
-              <div className="team-console-footer">
-                <div className="team-avatar-stack" aria-hidden="true">
-                  {sections.slice(0, 4).map((section, index) => (
-                    <span key={section.title}>{section.members[0]?.avatar || String(index + 1).padStart(2, "0")}</span>
-                  ))}
-                </div>
-                <span>Built by listeners, for listeners.</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
+      <main id="main-content" className="public-main team-page flex-1">
+        <div className="site-container"><PageIntro id="team-heading" title="The people behind the music." description="Meet the builders, listeners, and creative minds shaping Delta." /></div>
         <section className="team-roster-section" aria-labelledby="roster-heading">
           <div className="site-container">
             <div className="team-section-intro">
               <div>
-                <p className="team-section-index">01 / The roster</p>
-                <h2 id="roster-heading">Different roles.<br />One frequency.</h2>
+
+                <h2 id="roster-heading">A shared love of listening.</h2>
               </div>
               <p>
                 Delta is shaped by people with distinct crafts and one shared standard: make listening together feel simple, fast, and alive.
@@ -241,8 +155,7 @@ export default function TeamPage() {
 
             {loading ? (
               <TeamSkeleton />
-            ) : (
-              <div className="team-roster">
+            ) : error ? <PageState error title="The team could not load." description="Try again to see the latest roster." action={<button type="button" className="button-secondary" onClick={() => setRetry(value => value + 1)}>Try again</button>} /> : !memberCount ? <PageState title="The team roster is being updated." description="Check back soon to meet the people behind Delta." /> : (<div className="team-roster">
                 {sections.map((section, sectionIndex) => {
                   const config = roleConfig[section.title];
                   const RoleIcon = config.icon;
@@ -257,7 +170,6 @@ export default function TeamPage() {
                         <div className={`team-role-icon ${config.badge}`}>
                           <RoleIcon className="size-6" strokeWidth={2} aria-hidden="true" />
                         </div>
-                        <p className="team-role-number">{String(sectionIndex + 1).padStart(2, "0")}</p>
                         <p className="team-role-kicker">{config.kicker}</p>
                         <h3 id={`role-${sectionIndex}`}>{section.title}</h3>
                         <p className="team-role-description">{config.description}</p>
@@ -291,7 +203,6 @@ export default function TeamPage() {
               <div className="team-closing-icon" aria-hidden="true">
                 <UsersRound className="size-8" />
               </div>
-              <p className="team-section-index">02 / Our thing</p>
               <h2>Small team.<br /><span>Big sound.</span></h2>
               <p className="team-closing-copy">
                 We care about the details you notice, the ones you never should, and the moments music makes better.
@@ -340,8 +251,6 @@ function MemberCard({
             <span>{member.avatar || initialsFor(member.name)}</span>
           </div>
         )}
-
-        <span className="team-profile-sequence">{String(index + 1).padStart(2, "0")}</span>
         <span className={`team-profile-category ${config.badge}`}>{config.kicker}</span>
       </div>
 

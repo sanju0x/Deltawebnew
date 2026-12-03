@@ -31,7 +31,7 @@ export default function SuggestionsPage() {
     } finally { setBusy(false); }
   }
 
-  return <><Header /><main id="main-content" className="delta-suggestions-page">
+  return <><Header /><main id="main-content" className="public-main delta-suggestions-page">
     <div className="site-container delta-suggestions-layout">
       <section className="delta-suggestions-intro" aria-labelledby="suggestions-title">
         <span className="delta-suggestions-icon"><MessageSquarePlus aria-hidden size={28} /></span>
@@ -44,7 +44,7 @@ export default function SuggestionsPage() {
         <label htmlFor="idea">Your suggestion</label>
         <Textarea id="idea" rows={8} maxLength={2000} required disabled={busy} placeholder="I wish Delta could…" value={message} onChange={event => { setMessage(event.target.value); setNotice(""); setNoticeKind(null); }} />
         <div className="delta-suggestions-form-end"><span>{message.length} / 2,000</span>
-          <Button className="delta-suggestion-submit" disabled={busy || !message.trim()}>{busy ? "Sending…" : <>Send suggestion <ArrowUpRight size={17} aria-hidden="true" /></>}</Button></div>
+          <Button className="delta-suggestion-submit" disabled={busy || !message.trim()}>{busy ? "Sending…" : <>Send suggestion</>}</Button></div>
         {notice && <p role={noticeKind === "error" ? "alert" : "status"} className={noticeKind === "error" ? "delta-form-error" : "delta-form-success"}>{notice}</p>}
       </form>
     </div>

@@ -1,10 +1,11 @@
-﻿import type { Metadata } from 'next'
+import type { Metadata } from 'next'
 import { Analytics } from '@vercel/analytics/next'
 import { NewsPopup } from '@/components/news-popup'
 import { VisitorTracker } from '@/components/visitor-tracker'
 import { MaintenanceGate } from '@/components/maintenance-gate'
 import './globals.css'
 import './redesign.css'
+import './public-pages.css'
 
 export const metadata: Metadata = {
   title: 'Delta | Your server, your soundtrack',
@@ -32,5 +33,3 @@ export default function RootLayout({
     </html>
   )
 }
-
-

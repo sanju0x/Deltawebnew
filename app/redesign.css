@@ -1,4 +1,6 @@
-﻿/* Delta — a shared listening room. Global tokens and reusable public UI. */
+@font-face { font-family:"Manrope"; src:url("/fonts/manrope.ttf") format("truetype"); font-style:normal; font-weight:400 700; font-display:swap; }
+@font-face { font-family:"DM Sans"; src:url("/fonts/dm-sans.ttf") format("truetype"); font-style:normal; font-weight:400 700; font-display:swap; }
+/* Delta — a shared listening room. Global tokens and reusable public UI. */
 :root, html.dark {
   --background:#111214; --foreground:#f4f3f0; --card:#1b1d20; --card-foreground:#f4f3f0;
   --popover:#202226; --popover-foreground:#f4f3f0; --primary:#ff806b; --primary-foreground:#171311;

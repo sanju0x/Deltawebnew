@@ -48,16 +48,15 @@ export default function BugReportPage() {
   };
 
   return (
-    <div className="flex min-h-dvh flex-col bg-[#09090b] text-[#f7f3f1]">
+    <div className="public-page bug-page">
       <Header />
-      <main id="main-content" className="relative flex-1 overflow-hidden bg-[#09090b] pb-24 pt-32 sm:pt-36">
-        <div className="pointer-events-none absolute -left-32 top-20 size-[30rem] rounded-full bg-primary/15 blur-3xl" aria-hidden="true" />
+      <main id="main-content" className="public-main site-main flex-1 pb-24 pt-32 sm:pt-36">
         <div className="site-container relative">
-          <PageBanner id="bug-heading" icon={<Bug />} eyebrow="Delta support" title="Bug report" description="Tell us what happened, what you expected, and how we can reproduce the issue." />
+          <PageBanner id="bug-heading" icon={<Bug />} eyebrow="Delta support" title="Let's get it working again." description="Tell us what happened, what you expected, and how we can reproduce the issue." />
 
           <div className="grid items-start gap-6 lg:grid-cols-[20rem_minmax(0,1fr)] lg:gap-8">
             <aside className="overflow-hidden rounded-[2rem] border border-white/10 bg-[#111113] p-6 text-[#fff8ed] shadow-[0_24px_60px_rgba(0,0,0,.3)] lg:sticky lg:top-28 sm:p-7" aria-label="How bug reports work">
-              <div className="flex items-center justify-between"><span className="grid size-12 place-items-center rounded-2xl bg-primary text-white"><ShieldCheck className="size-6" aria-hidden="true" /></span><span className="font-mono text-[.65rem] font-bold uppercase tracking-[.14em] text-white/40">Fast triage</span></div>
+              <div className="flex items-center justify-between"><span className="grid size-12 place-items-center rounded-2xl bg-primary text-white"><ShieldCheck className="size-6" aria-hidden="true" /></span><span className="font-mono text-[.65rem] font-bold uppercase tracking-[.14em] text-white/40">Reporting guide</span></div>
               <h2 className="mt-8 text-3xl font-bold leading-[1] tracking-[-.05em]">A useful report has three things.</h2>
               <ol className="mt-7 space-y-5">
                 {[ ["01", "What you did", "The command or action that started it."], ["02", "What happened", "The exact result, message, or sound you noticed."], ["03", "What you expected", "What Delta should have done instead."] ].map(([number, title, copy]) => (
@@ -78,7 +77,7 @@ export default function BugReportPage() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate={false}>
-                  <div className="mb-8 border-b border-white/10 pb-6"><p className="font-mono text-xs font-bold uppercase tracking-[.14em] text-primary">Report details</p><h2 id="report-form-heading" className="mt-2 text-3xl font-bold tracking-[-.045em] text-white">What went wrong?</h2><p className="mt-2 text-sm leading-6 text-white/50"><span className="text-primary">*</span> Required fields</p></div>
+                  <div className="mb-8 border-b border-white/10 pb-6"><h2 id="report-form-heading" className="mt-2 text-3xl font-bold tracking-[-.045em] text-white">What went wrong?</h2><p className="mt-2 text-sm leading-6 text-white/50"><span className="text-primary">*</span> Required fields</p></div>
 
                   {submitStatus === "error" && <div className="mb-6 flex gap-3 rounded-2xl border border-destructive/25 bg-destructive/8 p-4 text-sm text-destructive" role="alert"><AlertCircle className="mt-0.5 size-5 shrink-0" aria-hidden="true" /><div><strong>Report not sent</strong><p className="mt-1 leading-5">{errorMessage}</p></div></div>}
 
@@ -95,7 +94,7 @@ export default function BugReportPage() {
                     <Field label="Description" htmlFor="description" required helper="Include steps, actual result, and expected result."><textarea id="description" name="description" required rows={7} maxLength={4000} aria-describedby="description-help" value={formData.description} onChange={(event) => setFormData({ ...formData, description: event.target.value })} placeholder={"1. I joined a voice channel…\n2. I used /play…\n3. Delta responded…"} className="delta-field bug-report-field resize-y" /></Field>
                     <Field label="Email" htmlFor="email" helper="Optional. Used only to follow up about this report."><input type="email" id="email" name="email" autoComplete="email" inputMode="email" aria-describedby="email-help" value={formData.email} onChange={(event) => setFormData({ ...formData, email: event.target.value })} placeholder="you@example.com" className="delta-field bug-report-field" /></Field>
 
-                    <button type="submit" disabled={isSubmitting} className="inline-flex min-h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-6 text-base font-extrabold text-primary-foreground shadow-[0_12px_28px_rgba(216,50,41,.22)] transition-[background-color,box-shadow] hover:bg-[#c92d25] hover:shadow-[0_16px_34px_rgba(216,50,41,.28)] disabled:cursor-wait disabled:opacity-55">{isSubmitting ? <><Loader2 className="size-5 animate-spin" aria-hidden="true" />Sending report…</> : <>Send bug report<ArrowRight className="size-5" aria-hidden="true" /></>}</button>
+                    <button type="submit" disabled={isSubmitting} className="inline-flex min-h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-6 text-base font-extrabold text-primary-foreground shadow-[0_12px_28px_rgba(216,50,41,.22)] transition-[background-color,box-shadow] hover:bg-[#c92d25] hover:shadow-[0_16px_34px_rgba(216,50,41,.28)] disabled:cursor-wait disabled:opacity-55">{isSubmitting ? <><Loader2 className="size-5 animate-spin" aria-hidden="true" />Sending report…</> : <>Send bug report</>}</button>
                   </div>
                 </form>
               )}

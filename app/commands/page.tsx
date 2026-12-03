@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { Check, Clipboard, Crown, ListMusic, Music, Search, Settings, ShieldAlert, Sliders, X } from "lucide-react";
@@ -92,7 +92,7 @@ export default function CommandsPage() {
   };
 
   return (
-    <div className="commands-page flex min-h-dvh flex-col bg-background text-foreground">
+    <div className="public-page commands-page flex min-h-dvh flex-col bg-background text-foreground">
       <Header />
       <main id="main-content" className="relative flex-1 pb-24 pt-32 sm:pt-36">
         <div className="site-container relative">
@@ -102,29 +102,29 @@ export default function CommandsPage() {
           </section>
           {copyError && <p role="alert" className="mt-5 text-sm text-primary">{copyError}</p>}
           <section className="py-12" aria-label="Find a command">
-            <label htmlFor="command-search" className="mb-3 block text-xs font-extrabold uppercase tracking-[.14em] text-white/55">Search the library</label>
+            <label htmlFor="command-search" className="mb-3 block text-xs font-extrabold uppercase tracking-[.14em] text-white/70">Search the library</label>
             <div className="relative max-w-4xl">
               <Search className="pointer-events-none absolute left-5 top-1/2 size-5 -translate-y-1/2 text-primary" aria-hidden="true" />
-              <input id="command-search" type="search" value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} placeholder="Try â€œplaylistâ€, â€œvolumeâ€, or /play" className="min-h-16 w-full rounded-2xl border border-white/10 bg-[#121215]/95 px-14 text-base text-white shadow-[0_18px_45px_rgba(0,0,0,.24)] outline-none placeholder:text-white/35 hover:border-white/20 focus:border-primary/70 focus:ring-4 focus:ring-primary/15" />
+              <input id="command-search" type="search" value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} placeholder="Try playlist, volume, or /play" className="min-h-16 w-full rounded-2xl border border-white/10 bg-[#121215]/95 px-14 text-base text-white shadow-[0_18px_45px_rgba(0,0,0,.24)] outline-none placeholder:text-white/60 hover:border-white/20 focus:border-primary/70 focus:ring-4 focus:ring-primary/15" />
               {searchQuery && <button type="button" onClick={() => setSearchQuery("")} aria-label="Clear command search" className="absolute right-2.5 top-1/2 grid size-11 -translate-y-1/2 cursor-pointer place-items-center rounded-xl text-white/50 transition-colors hover:bg-primary/15 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><X className="size-4" aria-hidden="true" /></button>}
             </div>
           </section>
 
           <section className="grid gap-10 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-16" aria-label="Command library">
             <aside className="h-fit lg:sticky lg:top-28">
-              <p className="mb-3 text-xs font-extrabold uppercase tracking-[.14em] text-white/45">Categories</p>
+              <p className="mb-3 text-xs font-extrabold uppercase tracking-[.14em] text-white/65">Categories</p>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-1" role="group" aria-label="Command categories">
                 {commandCategories.map((category) => { const Icon = category.icon; const selected = activeCategory === category.id && !normalizedQuery; return (
                   <button key={category.id} type="button" aria-pressed={selected} onClick={() => { setActiveCategory(category.id); setSearchQuery(""); }} className={`flex min-h-12 cursor-pointer items-center justify-between gap-3 rounded-xl border px-3.5 text-left text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${selected ? "border-primary/40 bg-primary/15 text-white" : "border-white/8 bg-white/[.025] text-white/55 hover:border-white/15 hover:bg-white/[.06] hover:text-white"}`}>
-                    <span className="flex min-w-0 items-center gap-2.5"><Icon className="size-4 shrink-0" aria-hidden="true" /><span className="truncate">{category.name}</span></span><span className="font-mono text-[.65rem] opacity-55">{String(category.commands.length).padStart(2, "0")}</span>
+                    <span className="flex min-w-0 items-center gap-2.5"><Icon className="size-4 shrink-0" aria-hidden="true" /><span className="min-w-0 whitespace-normal leading-5">{category.name}</span></span><span className="font-mono text-[.65rem] opacity-55">{String(category.commands.length).padStart(2, "0")}</span>
                   </button> ); })}
               </div>
             </aside>
 
             <div>
               <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-5" aria-live="polite">
-                <div><p className="text-xs font-extrabold uppercase tracking-[.15em] text-primary">{normalizedQuery ? "Search results" : "Selected collection"}</p><h2 className="mt-1 text-3xl font-bold tracking-[-.045em] text-white">{normalizedQuery ? `â€œ${searchQuery.trim()}â€` : active.name}</h2></div>
-                <p className="font-mono text-xs font-bold text-white/40">{filteredCommands.length} {filteredCommands.length === 1 ? "command" : "commands"}</p>
+                <div><h2 className="mt-1 text-3xl font-bold tracking-[-.03em] text-white">{normalizedQuery ? `Results for ${searchQuery.trim()}` : active.name}</h2></div>
+                <p className="font-mono text-xs font-bold text-white/60">{filteredCommands.length} {filteredCommands.length === 1 ? "command" : "commands"}</p>
               </div>
               {filteredCommands.length > 0 ? (
                 <div className="divide-y divide-white/8 border-y border-white/8">
@@ -139,7 +139,7 @@ export default function CommandsPage() {
                   ))}
                 </div>
               ) : (
-                <div className="rounded-[2rem] border border-white/10 bg-[#121215] px-6 py-14 text-center"><Search className="mx-auto size-7 text-primary" aria-hidden="true" /><h3 className="mt-4 text-xl font-bold text-white">No matching commands</h3><p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-white/55">Try a broader word like â€œmusicâ€, â€œqueueâ€, or â€œsettingsâ€.</p><button type="button" onClick={() => setSearchQuery("")} className="mt-5 min-h-11 cursor-pointer rounded-full bg-white px-5 text-sm font-bold text-[#151216] transition-colors hover:bg-primary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#121215]">Clear search</button></div>
+                <div className="rounded-[2rem] border border-white/10 bg-[#121215] px-6 py-14 text-center"><Search className="mx-auto size-7 text-primary" aria-hidden="true" /><h3 className="mt-4 text-xl font-bold text-white">No matching commands</h3><p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-white/55">Try a broader word like music, queue, or settings.</p><button type="button" onClick={() => setSearchQuery("")} className="mt-5 min-h-11 cursor-pointer rounded-full bg-white px-5 text-sm font-bold text-[#151216] transition-colors hover:bg-primary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#121215]">Clear search</button></div>
               )}
             </div>
           </section>
@@ -149,4 +149,3 @@ export default function CommandsPage() {
     </div>
   );
 }
-
