@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: 'Delta | Your server, your soundtrack',
   description: 'A fast, expressive Discord music bot for shared listening, playlists, audio effects, and always-on rooms.',
   icons: {
-    icon: '/icon.svg',
+    icon: '/icon.svg?v=2',
   },
 }
 
