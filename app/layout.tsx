@@ -21,7 +21,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark bg-background">
-      <body className="antialiased bg-background text-foreground">
+      <body className="antialiased bg-background text-foreground"><a href="#main-content" className="skip-link">Skip to content</a>
         <MaintenanceGate>
           {children}
           <NewsPopup />
@@ -32,4 +32,5 @@ export default function RootLayout({
     </html>
   )
 }
+
 

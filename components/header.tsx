@@ -16,13 +16,16 @@ import {
 const navLinks = [
   { href: "/commands", label: "Commands" },
   { href: "/premium", label: "Premium" },
-  { href: "/bugreport", label: "Bug Report" },
-  { href: "/status", label: "Status" },
-  { href: "/updates", label: "Updates" },
+
+
+
   { href: "/support", label: "Support" },
 ];
 
 const otherLinks = [
+  { href: "/status", label: "Status", description: "Check service availability", icon: Sparkles },
+  { href: "/updates", label: "Updates", description: "See what is new", icon: Sparkles },
+  { href: "/bugreport", label: "Report a bug", description: "Help us fix an issue", icon: MessageSquarePlus },
   { href: "/suggestions", label: "Suggestions", description: "Share an idea for Delta", icon: MessageSquarePlus },
   { href: "/trial", label: "No-Prefix Trial", description: "Claim your free month with Discord", icon: Sparkles },
   { href: "/team", label: "Team", description: "Meet the people behind Delta", icon: Users },
@@ -91,7 +94,7 @@ export function Header({ showTrial }: { showTrial?: boolean }) {
             ))}
             <DropdownMenu>
               <DropdownMenuTrigger className="group inline-flex min-h-11 items-center gap-1 rounded-lg px-1 outline-none focus-visible:ring-2 focus-visible:ring-[#d83229]/40 data-[state=open]:text-[#d82d25]">
-                Other
+                More
                 <ChevronDown className="size-3.5 transition-transform duration-200 group-data-[state=open]:rotate-180" aria-hidden="true" />
               </DropdownMenuTrigger>
               <DropdownMenuContent
@@ -149,7 +152,7 @@ export function Header({ showTrial }: { showTrial?: boolean }) {
             ))}
             <details className="group rounded-xl">
               <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between rounded-xl px-4 py-3 font-bold text-[#332d28] marker:content-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d83229]/40">
-                Other
+                More
                 <ChevronDown className="size-4 transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
               </summary>
               <div className="mb-2 ml-3 grid gap-1 border-l border-[#41342b]/15 pl-2">
@@ -174,4 +177,5 @@ export function Header({ showTrial }: { showTrial?: boolean }) {
     </header>
   );
 }
+
 

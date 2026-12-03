@@ -1,29 +1,9 @@
-import { AudioLines, ListMusic, UsersRound } from "lucide-react";
-
-const listeningModes = [
-  { icon: AudioLines, title: "Sound that stays with the room", detail: "Keep the music flowing while everyone talks, plays, or settles in." },
-  { icon: ListMusic, title: "A queue everyone can shape", detail: "Add the next favorite, explore a new one, and keep the night moving." },
-  { icon: UsersRound, title: "Made for the whole server", detail: "Simple controls let your community listen together on its own terms." },
-];
-
+﻿import Link from "next/link";
+import { Check, Music2, Plus, Volume2 } from "lucide-react";
 export function StatsSection() {
-  return (
-    <section id="stats" className="stats-section delta-listening-section" aria-labelledby="listening-heading">
-      <div className="site-container">
-        <div className="delta-listening-heading">
-          <h2 id="listening-heading">A better way to be together.</h2>
-          <p>All the little things a great listening room needs, without pulling anyone out of the conversation.</p>
-        </div>
-        <div className="delta-listening-grid">
-          {listeningModes.map(({ icon: Icon, title, detail }) => (
-            <article key={title} className="delta-listening-item">
-              <Icon aria-hidden="true" size={25} />
-              <h3>{title}</h3>
-              <p>{detail}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
+  return <section className="music-get-started" aria-labelledby="setup-heading"><div className="site-container setup-layout"><div><h2 id="setup-heading">From quiet channel<br />to listening room.</h2><p>Three steps. Then the aux is yours.</p><Link className="music-text-link" href="/commands">Open the command guide</Link></div><ol className="setup-steps">
+    <li><span className="setup-icon"><Plus size={21} aria-hidden="true" /></span><div><h3>Invite Delta</h3><p>Add the bot to a server you manage and approve its permissions.</p></div><Check size={18} aria-hidden="true" /></li>
+    <li><span className="setup-icon"><Volume2 size={21} aria-hidden="true" /></span><div><h3>Join a voice channel</h3><p>Bring your people. Delta meets you in your room.</p></div></li>
+    <li><span className="setup-icon"><Music2 size={21} aria-hidden="true" /></span><div><h3>Play something good</h3><p>Use <code>/play</code> with a song name or a link to start the queue.</p></div></li>
+  </ol></div></section>;
 }
