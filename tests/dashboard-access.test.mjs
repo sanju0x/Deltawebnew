@@ -167,6 +167,17 @@ test("server list treats stale bot heartbeats as unavailable", async () => {
     [guildId, true, 42], [guilds[1].id, false, 9],
   ]);
 });
+test("duplicate legacy records cannot hide a fresh bot heartbeat", async () => {
+  const fresh = { guildId, seenAt: new Date(), memberCount: 42 };
+  const stale = { guildId, seenAt: new Date(Date.now() - 180000), memberCount: 9 };
+  for (const presentIds of [[fresh, stale], [stale, fresh], [fresh, { guildId, seenAt: "invalid" }]]) {
+    const app = await setup({ presentIds });
+    const { guilds } = await (await app.getDashboard()).json();
+    assert.equal(guilds[0].available, true);
+    assert.equal(guilds[0].memberCount, 42);
+  }
+});
+
 test("account menu returns only display identity and skips the guild lookup", async () => {
   const app = await setup();
   const response = await app.getDashboard("account/");
